@@ -134,20 +134,20 @@ import resumeData from "../data/resume.json";
         text-decoration: none;
         color: var(--text);
         padding: 10px 20px;
-        border: 2px dashed #444;
+        border: 2px dashed var(--border);
         font-family: "Press Start 2P", cursive;
         font-size: 0.7rem;
         line-height: 1;
         transition: 0.2s;
-        background: rgba(255, 255, 255, 0.02);
+        background: var(--card-bg);
         text-transform: uppercase;
-        box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+        box-shadow: 4px 4px 0px var(--shadow);
     }
 
     .social-btn:hover {
         border-color: var(--accent);
         color: var(--secondary);
-        background: rgba(255, 0, 255, 0.1);
+        background: color-mix(in srgb, var(--accent) 10%, transparent);
         transform: translate(-2px, -2px);
         box-shadow: 6px 6px 0px var(--accent);
     }

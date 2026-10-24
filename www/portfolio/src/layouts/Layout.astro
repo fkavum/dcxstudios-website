@@ -19,6 +19,15 @@ const { title, description = "Fatih Kavum | Senior Game & Software Engineer Port
 		<meta name="generator" content={Astro.generator} />
 		<title>{title} | Fatih Kavum</title>
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+		<script is:inline>
+			// Apply the saved (or OS-preferred) theme before first paint to avoid a flash.
+			(function () {
+				var theme = null;
+				try { theme = localStorage.getItem('theme'); } catch (e) {}
+				if (!theme && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+				if (theme) document.documentElement.dataset.theme = theme;
+			})();
+		</script>
 	</head>
 	<body>
 		<slot />

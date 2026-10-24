@@ -1,0 +1,34 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const blogs = await getCollection('blog');
+---
+
+<BlogLayout title="Dev Logs">
+    <h1>DEV_LOGS</h1>
+    <div class="blog-grid">
+        {blogs.length === 0 && <p class="dim">No logs found. (Collection: blog)</p>}
+        {blogs && blogs.map((blog) => (
+            <BlogCard 
+                title={blog.data.title}
+                description={blog.data.description}
+                date={blog.data.date}
+                category={blog.data.category}
+                slug={blog.id}
+            />
+        ))}
+    </div>
+    <a href="/" class="back-btn">&lt; RETURN_TO_PROFILE</a>
+</BlogLayout>
+
+<style>
+    .blog-grid {
+        display: grid; 
+        grid-template-columns: 1fr; 
+        gap: 20px; 
+        margin-top: 40px;
+    }
+</style>
+

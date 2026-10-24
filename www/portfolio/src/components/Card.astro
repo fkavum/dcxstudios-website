@@ -39,11 +39,11 @@ const { title, subtitle, date, tags = [], caseStudyLink } = Astro.props;
         transition: 0.3s;
         border: 1px dashed var(--secondary);
         padding: 8px 12px;
-        background: rgba(255, 225, 0, 0.05);
+        background: color-mix(in srgb, var(--secondary) 5%, transparent);
     }
     
     .case-study-btn:hover {
-        background: rgba(255, 225, 0, 0.2);
+        background: color-mix(in srgb, var(--secondary) 20%, transparent);
         color: var(--primary);
         border-color: var(--primary);
         transform: translateX(5px);

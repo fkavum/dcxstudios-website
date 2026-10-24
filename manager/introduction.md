@@ -24,6 +24,7 @@ When every site listed for an implementation is fully ✅ done, move its folder 
 - `implementations/content-bugs/` — Fix 6 live content errors across all active sites (🔲 not started)
 - `implementations/deprecated-cleanup/` — Delete `../www/dcxstudios` now; delete `../www/crossle-ui-nux` (crossle-landing done — pending manual deletion) (🔲 partially done)
 - `implementations/portfolio-content/` — Fix placeholder description, GitHub icon, expand skills, add projects section (🔲 not started)
+- `implementations/white-mode/` — Soft off-white light mode + theme toggle for portfolio (✅ done, pending review)
 - `implementations/dcxstudiosv2-identity/` — Rework hero + about section to have studio identity instead of single-game marketing (🔲 not started, depends on content-bugs Bug 1 + 2)
 
 ---

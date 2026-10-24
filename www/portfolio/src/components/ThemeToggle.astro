@@ -1,0 +1,53 @@
+---
+---
+<button type="button" class="theme-toggle" aria-label="Toggle color theme">
+    <span class="label-light">[ LIGHT ]</span>
+    <span class="label-dark">[ DARK ]</span>
+</button>
+
+<style>
+    .theme-toggle {
+        background: none;
+        border: 1px dashed var(--border);
+        color: var(--text);
+        font-family: 'Press Start 2P', cursive;
+        font-size: 0.6rem;
+        padding: 6px 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .theme-toggle:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+
+    /* Show the theme you'd switch TO */
+    .label-dark {
+        display: none;
+    }
+
+    :global(:root[data-theme="light"]) .label-light {
+        display: none;
+    }
+
+    :global(:root[data-theme="light"]) .label-dark {
+        display: inline;
+    }
+</style>
+
+<script>
+    const root = document.documentElement;
+
+    document.querySelectorAll(".theme-toggle").forEach((button) => {
+        button.addEventListener("click", () => {
+            const next = root.dataset.theme === "light" ? "dark" : "light";
+            root.dataset.theme = next;
+            try {
+                localStorage.setItem("theme", next);
+            } catch (err) {
+                // Storage unavailable (private mode) — theme still applies for this page.
+            }
+        });
+    });
+</script>

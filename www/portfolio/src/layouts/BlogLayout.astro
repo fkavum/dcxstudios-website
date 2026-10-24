@@ -32,17 +32,17 @@ const { title } = Astro.props;
     }
     .back-btn:hover { text-shadow: 2px 2px var(--secondary); }
 
-    article { font-size: 1.5rem; color: #ccc; }
+    article { font-size: 1.5rem; color: var(--text-soft); }
     article p { margin-bottom: 20px; }
     article img { 
         max-width: 100%; 
         height: auto; 
         margin: 2rem 0; 
         border: 2px solid var(--primary);
-        box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        box-shadow: 0 0 15px color-mix(in srgb, var(--primary) 20%, transparent);
     }
 
-    footer { color: #555; font-size: 0.9rem; }
+    footer { color: var(--text-faint); font-size: 0.9rem; }
 </style>
 
 
