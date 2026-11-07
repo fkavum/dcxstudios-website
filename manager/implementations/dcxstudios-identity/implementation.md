@@ -1,6 +1,6 @@
 # Implementation: DCX Studios Identity Rework
 
-> Rework `../www/dcxstudiosv2` to have a clear studio identity,
+> Rework `../www/dcxstudios` to have a clear studio identity,
 > not just a single-game marketing page.
 > All paths relative to `dcxstudios-website/` root.
 
@@ -8,7 +8,7 @@
 
 ## The Problem
 
-The current `dcxstudiosv2` homepage reads as a Crossle marketing page with no studio framing:
+The current `dcxstudios` homepage reads as a Crossle marketing page with no studio framing:
 - The hero headline is about Crossle
 - The hero copy describes Crossle ("daily ritual for your brain")
 - The About section is generic studio boilerplate (Innovation, Passion, Community, Quality cards)
@@ -21,7 +21,7 @@ A visitor who lands here doesn't know: who built this, what the studio's mission
 
 ## 1. Fix Founding Year
 
-**File:** `../www/dcxstudiosv2/src/components/home/About.astro`
+**File:** `../www/dcxstudios/src/components/home/About.astro`
 
 Change `"Founded in 2024"` → `"Founded in 2022"`.
 
@@ -29,7 +29,7 @@ Change `"Founded in 2024"` → `"Founded in 2022"`.
 
 ## 2. Hero Rework
 
-**File:** `../www/dcxstudiosv2/src/components/home/Hero.astro`
+**File:** `../www/dcxstudios/src/components/home/Hero.astro`
 
 The hero should introduce DCX Studios as a studio, then use Crossle as the proof of what the studio can do. Right now it skips straight to Crossle.
 
@@ -59,14 +59,14 @@ Option B — Keep game-first but add studio context:
 
 ## 3. About Section Rework
 
-**File:** `../www/dcxstudiosv2/src/components/home/About.astro`
+**File:** `../www/dcxstudios/src/components/home/About.astro`
 
 The current About section has four generic value cards (Innovation, Passion, Community, Quality). These could apply to any company in the world. Replace with content that's specific to this studio.
 
 Options:
 
 **Option A — Founder story block:**
-A two-column layout: left side has text (who Fatih is, how the studio started, the Zynga → indie journey), right side has the developer photo (`developer.jpeg` from the deprecated site — copy it in if using this approach).
+A two-column layout: left side has text (who Fatih is, how the studio started, the Zynga → indie journey), right side has the developer photo (`developer.jpeg`, already at `../www/dcxstudios/public/images/developer.jpeg`).
 
 Something like:
 > "DCX Studios is Fatih Kavum — a game developer with 7+ years at companies like Zynga. After shipping features played by 50M+ people, I built something of my own: Crossle. Everything you see here — game design, code, backend, DevOps — is built by one person."
@@ -81,13 +81,13 @@ Replace the generic value titles with real facts about the studio:
 **Recommended:** Option A creates more personality and human connection. Option B is faster to implement.
 
 **Developer photo:**
-If going with Option A, copy `developer.jpeg` from `../www/dcxstudios/assets/images/developer.jpeg` into `../www/dcxstudiosv2/public/images/developer.jpeg` and use it in the About section.
+If going with Option A, `developer.jpeg` is already in `../www/dcxstudios/public/images/` (preserved from the deleted static site) — reference it from the About section.
 
 ---
 
 ## 4. Hero Copy Accuracy
 
-**File:** `../www/dcxstudiosv2/src/components/home/Hero.astro`
+**File:** `../www/dcxstudios/src/components/home/Hero.astro`
 
 Current text: *"Crossle isn't just a puzzle game. It's a daily ritual for your brain. Dive into infinite procedural levels and compete globally."*
 
@@ -101,7 +101,7 @@ Accurate description of Crossle:
 ## 5. Crossle Content File Fix (dependency)
 
 Before or alongside this implementation, ensure `content-bugs/` Bug 1 is fixed first.
-File: `../www/dcxstudiosv2/src/content/games/crossle.md`
+File: `../www/dcxstudios/src/content/games/crossle.md`
 The game description used by `OurGames` and `Gallery` sections also needs to be correct.
 
 ---

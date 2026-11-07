@@ -74,5 +74,5 @@ add a `:root[data-theme="crt-green"] { ... }` block and add the name to the togg
 
 ## 6. Cross-site note
 
-`../www/dcxstudiosv2` shares the brand palette. If it gets a light mode later, port the same token
+`../www/dcxstudios` shares the brand palette. If it gets a light mode later, port the same token
 structure + `ThemeToggle.astro` rather than re-inventing it.

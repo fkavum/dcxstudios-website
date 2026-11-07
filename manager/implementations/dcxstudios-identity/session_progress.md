@@ -12,7 +12,7 @@
 - [ ] Fix stats bar (done under `content-bugs` Bug 2 — link here once done)
 - [ ] Implement Hero identity rework (chosen option)
 - [ ] Implement About section rework (chosen option)
-- [ ] Copy `developer.jpeg` to dcxstudiosv2 if using Option A for About
+- [x] `developer.jpeg` preserved in `../www/dcxstudios/public/images/` (use it if going with Option A for About)
 - [ ] Build + verify on desktop and mobile
 
 ## Notes

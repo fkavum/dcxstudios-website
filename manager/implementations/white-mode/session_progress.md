@@ -16,4 +16,4 @@
   to `src/pages/devlogs/` (URLs now `/devlogs` and `/devlogs/{slug}`); links updated in `Navigation.astro`,
   `BlogCard.astro` and `devlogs/[slug].astro`. Gitignore left unchanged.
 - Follow-up idea: dual-theme Shiki (`github-light` / `github-dark`) in `astro.config.mjs` so blog code blocks follow the theme.
-- Cross-site: if `../www/dcxstudiosv2` gets a light mode, port the token blocks + `ThemeToggle.astro`.
+- Cross-site: if `../www/dcxstudios` gets a light mode, port the token blocks + `ThemeToggle.astro`.

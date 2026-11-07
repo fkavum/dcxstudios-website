@@ -17,7 +17,7 @@
 
 ## New Project: `../www/crossle-landing`
 
-Scaffold a new Astro project with Tailwind, matching the setup used by `dcxstudiosv2`:
+Scaffold a new Astro project with Tailwind, matching the setup used by `dcxstudios`:
 
 ```bash
 npm create astro@latest crossle-landing
@@ -25,7 +25,7 @@ cd crossle-landing
 npm install @tailwindcss/vite tailwindcss
 ```
 
-Reference `../www/dcxstudiosv2/astro.config.mjs` and `package.json` for the config pattern. Keep it minimal — no React/Vue needed unless the GameSection interactive component requires it.
+Reference `../www/dcxstudios/astro.config.mjs` and `package.json` for the config pattern. Keep it minimal — no React/Vue needed unless the GameSection interactive component requires it.
 
 ---
 
@@ -71,7 +71,7 @@ crossle-landing/
 | `public/videos/crossle-gameplay-trailer.mp4` | `crossle-landing/public/videos/crossle-gameplay-trailer.mp4` |
 | `public/icon.webp` | `crossle-landing/public/images/icon.webp` |
 
-Screenshots from `../www/dcxstudiosv2/public/images/crossle-1/2/3.webp` can also be used if the above aren't enough.
+Screenshots from `../www/dcxstudios/public/images/crossle-1/2/3.webp` can also be used if the above aren't enough.
 
 ---
 
@@ -83,7 +83,7 @@ All content comes from `app/pages/index.vue`. Port it as static Astro components
 - Headline: "Crossle" / "Online Word Duel"
 - Subtext: "The ultimate multiplayer word game. Compete in crossword-style duels, use strategy to outsmart your opponents, and climb the global ranks."
 - App Store + Google Play buttons
-- `hero-mockup.png` phone image (right side, rotated 3deg with hover-to-0 effect — already in dcxstudiosv2 Hero.astro)
+- `hero-mockup.png` phone image (right side, rotated 3deg with hover-to-0 effect — already in dcxstudios Hero.astro)
 
 Store URLs:
 - App Store: `https://apps.apple.com/tr/app/crossle-online-word-duel/id6751605835`
@@ -124,13 +124,13 @@ Use the same dark color palette as the crossle-ui-nux site:
 
 Define these as CSS custom properties in `global.css` then reference via Tailwind's arbitrary values or a `@theme` block.
 
-The `dcxstudiosv2` global.css pattern (`@theme { --color-primary: ...; }`) is the cleanest approach to follow.
+The `dcxstudios` global.css pattern (`@theme { --color-primary: ...; }`) is the cleanest approach to follow.
 
 ---
 
 ## GameSection (Interactive Component)
 
-The Nuxt `crossle-ui-nux` had a `GameSection.vue` — an interactive letter-wheel component. This is non-trivial to port. **Skip it for now.** The dcxstudiosv2 already has a working version of this component in its own codebase (`src/styles/global.css` has the `.wheel-container`, `.letter-button` etc. CSS). If you want this in the future, it can be lifted from there.
+The Nuxt `crossle-ui-nux` had a `GameSection.vue` — an interactive letter-wheel component. This is non-trivial to port. **Skip it for now.** The dcxstudios already has a working version of this component in its own codebase (`src/styles/global.css` has the `.wheel-container`, `.letter-button` etc. CSS). If you want this in the future, it can be lifted from there.
 
 ---
 

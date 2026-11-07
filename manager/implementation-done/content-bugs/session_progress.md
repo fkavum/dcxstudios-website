@@ -3,7 +3,7 @@
 ## Status: ✅ Done
 
 ## Bugs
-- [x] Bug 1: crossle.md — wrong game description (dcxstudiosv2)
+- [x] Bug 1: crossle.md — wrong game description (dcxstudios)
 - [x] Bug 2: Hero.astro — fake stats (remove "#1 Puzzle Game", fix fallback values)
 - [x] Bug 3: About.astro — "Founded in 2024" → 2022
 - [x] Bug 4: resume.json — write real DCX Studios description

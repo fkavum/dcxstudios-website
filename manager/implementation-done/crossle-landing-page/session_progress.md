@@ -25,5 +25,5 @@
 
 ## Notes
 - `../www/crossle` (static hub) is NOT touched
-- GameSection interactive component is skipped — can be ported from dcxstudiosv2 later
-- Built manually (no `npm create astro`) to match dcxstudiosv2 config pattern exactly
+- GameSection interactive component is skipped — can be ported from dcxstudios later
+- Built manually (no `npm create astro`) to match dcxstudios config pattern exactly

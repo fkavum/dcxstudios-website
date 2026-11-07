@@ -7,7 +7,7 @@
 
 ## Bug 1 — Wrong Crossle game description
 
-**File:** `../www/dcxstudiosv2/src/content/games/crossle.md`
+**File:** `../www/dcxstudios/src/content/games/crossle.md`
 
 **Problem:** Describes Crossle as a "Daily Word Puzzle" with offline play and daily procedural puzzles. The actual game is an online real-time PvP word duel.
 
@@ -28,7 +28,7 @@ What to change:
 
 ## Bug 2 — Fake stats in Hero
 
-**File:** `../www/dcxstudiosv2/src/components/home/Hero.astro`
+**File:** `../www/dcxstudios/src/components/home/Hero.astro`
 
 **Problem:** Stats bar shows `100+` downloads and `#1 Puzzle Game`. These are hardcoded fallback values that look like placeholders. The "#1 Puzzle Game" has no source.
 

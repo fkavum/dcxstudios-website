@@ -13,7 +13,7 @@ manager/implementations/{feature_name}/
 ```
 
 Files per folder:
-- `{site}_implementation.md` — plan/notes for that site (e.g. `portfolio_implementation.md`, `dcxstudiosv2_implementation.md`)
+- `{site}_implementation.md` — plan/notes for that site (e.g. `portfolio_implementation.md`, `dcxstudios_implementation.md`)
 - `session_progress.md` — tracks what's done, what's left, and next steps
 
 To resume work in a future session: give the AI `introduction.md` + the relevant feature folder.
@@ -21,11 +21,9 @@ To resume work in a future session: give the AI `introduction.md` + the relevant
 When every site listed for an implementation is fully ✅ done, move its folder from `implementations/{feature_name}/` to `implementation-done/{feature_name}/` and remove its entry from the Active implementations list below.
 
 **Active implementations:**
-- `implementations/content-bugs/` — Fix 6 live content errors across all active sites (🔲 not started)
-- `implementations/deprecated-cleanup/` — Delete `../www/dcxstudios` now; delete `../www/crossle-ui-nux` (crossle-landing done — pending manual deletion) (🔲 partially done)
 - `implementations/portfolio-content/` — Fix placeholder description, GitHub icon, expand skills, add projects section (🔲 not started)
 - `implementations/white-mode/` — Soft off-white light mode + theme toggle for portfolio (✅ done, pending review)
-- `implementations/dcxstudiosv2-identity/` — Rework hero + about section to have studio identity instead of single-game marketing (🔲 not started, depends on content-bugs Bug 1 + 2)
+- `implementations/dcxstudios-identity/` — Rework hero + about section to have studio identity instead of single-game marketing (🔲 not started, content-bugs Bug 1 + 2 are done)
 
 ---
 
@@ -34,20 +32,20 @@ When every site listed for an implementation is fully ✅ done, move its folder 
 | Site | Stack | Path | Prod URL |
 |------|-------|------|----------|
 | portfolio | Astro.js + Tailwind + React + Vue + MDX | `../www/portfolio` | `dcxstudios.org` |
-| dcxstudiosv2 | Astro.js + Tailwind | `../www/dcxstudiosv2` | `fatihkavum.dcxstudios.org` |
+| dcxstudios | Astro.js + Tailwind | `../www/dcxstudios` | `fatihkavum.dcxstudios.org` |
 | crossle | Static HTML/CSS/JS | `../www/crossle` | `crossle.dcxstudios.org` |
 | crossle-landing | Astro.js + Tailwind | `../www/crossle-landing` | `crossle.dcxstudios.org` (ready to deploy) |
 | fallback | Static HTML | `../www/fallback` | nginx fallback only |
 
-**Deprecated (do not touch):**
-- `../www/crossle-ui-nux` — pending deletion (crossle-landing is the replacement)
-- `../www/dcxstudios`
+**Retired (deleted 2026-11-07):**
+- `crossle-ui-nux` (Nuxt) — replaced by `../www/crossle-landing`
+- the old static-HTML `dcxstudios` site and its `../www/docker-files/dcx` nginx stack — replaced by the Astro `dcxstudios` project (formerly `dcxstudiosv2`), which ships its own `docker/` build. Deploy `../www/dcxstudios/docker/docker-compose.yml`.
 
 ---
 
 ## Astro Project Structure
 
-Both `portfolio` and `dcxstudiosv2` follow the same Astro conventions:
+Both `portfolio` and `dcxstudios` follow the same Astro conventions:
 
 ```
 src/

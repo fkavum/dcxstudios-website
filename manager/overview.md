@@ -10,27 +10,25 @@
 | Site | Stack | Prod URL | State |
 |------|-------|----------|-------|
 | `../www/portfolio` | Astro + Tailwind + React + Vue + MDX | `dcxstudios.org` | 🟡 Live, has content bugs |
-| `../www/dcxstudiosv2` | Astro + Tailwind | `fatihkavum.dcxstudios.org` | 🟡 Live, wrong game description + fake stats |
+| `../www/dcxstudios` | Astro + Tailwind | `fatihkavum.dcxstudios.org` | 🟡 Live, wrong game description + fake stats |
 | `../www/crossle` | Static HTML/CSS/JS | `crossle.dcxstudios.org` | 🔴 Live, no marketing page at all |
 | `../www/fallback` | Static HTML | nginx fallback | ✅ Fine as-is |
-| `../www/dcxstudios` | Static HTML | — (deprecated) | ✅ Migration complete, safe to delete |
-| `../www/crossle-ui-nux` | Nuxt.js | — (deprecated) | 🔴 NOT safe to delete yet — landing page not ported |
+| `../www/crossle-landing` | Astro + Tailwind | `crossle.dcxstudios.org` (ready to deploy) | ✅ Built, replaces crossle-ui-nux |
 
 ---
 
 ## Migration Verdict
 
-### `dcxstudios` → `dcxstudiosv2`: Complete ✅
+### old static `dcxstudios` → Astro `dcxstudios` (was `dcxstudiosv2`): Complete ✅
 
-All assets and sections are accounted for in `dcxstudiosv2`. The developer photo (`developer.jpeg`) was intentionally replaced with a values-card style About section. No content is stranded.
+All assets and sections are accounted for in the Astro project. The developer photo (`developer.jpeg`) was intentionally replaced with a values-card style About section; the photo itself is preserved at `../www/dcxstudios/public/images/developer.jpeg` for the identity rework.
 
-**Action:** Delete `../www/dcxstudios`. → See [`implementations/deprecated-cleanup/`](implementations/deprecated-cleanup/implementation.md)
+**Done (2026-11-07):** old static site and its `docker-files/dcx` stack deleted; `dcxstudiosv2` renamed to `dcxstudios`.
 
-### `crossle-ui-nux` → `crossle-landing` (new Astro project): Not started ❌
+### `crossle-ui-nux` → `crossle-landing` (new Astro project): Complete ✅
 
-The old Nuxt site was a full marketing/landing page for the game. The current `crossle` static site (hub page) is **not being touched** — it works fine as-is. Instead, the Nuxt marketing page will be ported into a new Astro project at `../www/crossle-landing`, ready to deploy whenever needed. Once that project builds and previews correctly, `crossle-ui-nux` can be deleted.
-
-**Action:** Create `../www/crossle-landing` Astro project, then delete crossle-ui-nux. → See [`implementations/crossle-landing-page/`](implementations/crossle-landing-page/implementation.md)
+The old Nuxt site was a full marketing/landing page for the game. The current `crossle` static site (hub page) is **not being touched** — it works fine as-is. Instead, the Nuxt marketing page will be ported into a new Astro project at `../www/crossle-landing`, ready to deploy whenever needed. 
+**Done (2026-11-07):** `crossle-landing` built and `crossle-ui-nux` deleted. → See [`implementations/crossle-landing-page/`](implementations/crossle-landing-page/implementation.md)
 
 ---
 
@@ -40,9 +38,9 @@ These are incorrect or placeholder values that are publicly visible right now.
 
 | # | Location | Bug |
 |---|----------|-----|
-| 1 | `../www/dcxstudiosv2/src/content/games/crossle.md` | Game described as "Daily Word Puzzle / offline play" — it's an online PvP game |
-| 2 | `../www/dcxstudiosv2/src/components/home/Hero.astro` | Stats bar shows "100+ Downloads" and "#1 Puzzle Game" — placeholder values |
-| 3 | `../www/dcxstudiosv2/src/components/home/About.astro` | "Founded in 2024" — should be 2022 |
+| 1 | `../www/dcxstudios/src/content/games/crossle.md` | Game described as "Daily Word Puzzle / offline play" — it's an online PvP game |
+| 2 | `../www/dcxstudios/src/components/home/Hero.astro` | Stats bar shows "100+ Downloads" and "#1 Puzzle Game" — placeholder values |
+| 3 | `../www/dcxstudios/src/components/home/About.astro` | "Founded in 2024" — should be 2022 |
 | 4 | `../www/portfolio/src/data/resume.json` | DCX Studios entry description: "I did crossle." |
 | 5 | `../www/portfolio/src/data/resume.json` | GitHub social uses `instagram-svgrepo-com.svg` icon |
 | 6 | `../www/crossle/crossle_privacy_policy.html` | References "DontCrossMe app" — old app name |
@@ -53,7 +51,7 @@ These are incorrect or placeholder values that are publicly visible right now.
 
 ## Artistic & Design Findings
 
-### `dcxstudiosv2` — Company Site
+### `dcxstudios` — Company Site
 
 **Strengths:** Solid design language. Dark/light section contrast, `#ffdb2d` yellow primary color, blur glow accents, polished Gallery and Header components.
 
@@ -64,7 +62,7 @@ These are incorrect or placeholder values that are publicly visible right now.
 - No human presence. The deprecated site had a developer photo and personal story; this site has neither.
 - "Founded in 2024" is factually wrong.
 
-**Action:** Rework identity + hero + about. → See [`implementations/dcxstudiosv2-identity/`](implementations/dcxstudiosv2-identity/implementation.md)
+**Action:** Rework identity + hero + about. → See [`implementations/dcxstudios-identity/`](implementations/dcxstudios-identity/implementation.md)
 
 ---
 
@@ -103,12 +101,12 @@ These are incorrect or placeholder values that are publicly visible right now.
 ```
 Phase 1 — Fix Now (hours, not days)
   [1] content-bugs         Fix 6 live content errors
-  [2] deprecated-cleanup   Delete ../www/dcxstudios
+  [2] deprecated-cleanup   Delete old dcxstudios + crossle-ui-nux  ✅ done
 
 Phase 2 — Build (days)
-  [3] crossle-landing-page Build Crossle marketing page, then delete crossle-ui-nux
+  [3] crossle-landing-page Build Crossle marketing page  ✅ done
   [4] portfolio-content    Real DCX Studios description, GitHub icon, projects section
 
 Phase 3 — Polish (later)
-  [5] dcxstudiosv2-identity Rework hero + about for studio identity
+  [5] dcxstudios-identity Rework hero + about for studio identity
 ```
