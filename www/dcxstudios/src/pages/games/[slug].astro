@@ -30,12 +30,10 @@ const { Content } = await render(game);
 >
   <div class="min-h-screen">
     <!-- Game Header -->
-    <section class="relative bg-dark-surface text-white py-16 lg:py-24 overflow-hidden">
-      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+    <section class="relative bg-paper text-ink py-16 lg:py-24 overflow-hidden">
 
       <div class="container mx-auto px-6 relative z-10">
-        <a href="/games" class="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-8 transition-colors">
+        <a href="/games" class="inline-flex items-center gap-2 text-ink-2 hover:underline text-sm mb-8 transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
           </svg>
@@ -43,10 +41,10 @@ const { Content } = await render(game);
         </a>
 
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-8">
-          <img src={icon} alt={title + ' icon'} class="w-20 h-20 rounded-2xl shadow-xl shrink-0" />
+          <img src={icon} alt={title + ' icon'} class="w-20 h-20 rounded-lg shadow-xl shrink-0" />
           <div>
-            <h1 class="text-4xl lg:text-6xl font-black tracking-tight">{title}</h1>
-            <p class="text-primary text-xl font-semibold mt-1">{subtitle}</p>
+            <h1 class="text-4xl lg:text-6xl font-serif font-medium tracking-tight">{title}</h1>
+            <p class="text-red text-xl font-semibold mt-1">{subtitle}</p>
           </div>
         </div>
 
@@ -56,7 +54,7 @@ const { Content } = await render(game);
               href={appStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="bg-primary text-dark-surface px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity"
+              class="bg-red text-white px-6 py-3 rounded-md font-bold text-sm hover:bg-red-dark transition-opacity"
             >
               App Store
             </a>
@@ -66,7 +64,7 @@ const { Content } = await render(game);
               href={googlePlayUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="bg-primary text-dark-surface px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity"
+              class="bg-red text-white px-6 py-3 rounded-md font-bold text-sm hover:bg-red-dark transition-opacity"
             >
               Google Play
             </a>
@@ -80,18 +78,18 @@ const { Content } = await render(game);
       <section class="py-20 lg:py-24 bg-white">
         <div class="container mx-auto px-6">
           <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-surface/5 border border-dark-surface/10 mb-4">
-              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span class="text-sm font-medium text-dark-surface/60">Try It Now</span>
+            <div class="inline-flex items-center gap-2 px-0 py-0 mb-4">
+              <span class="w-2 h-2 rounded-full bg-red animate-pulse"></span>
+              <span class="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink-2">Try it</span>
             </div>
-            <h2 class="text-3xl lg:text-4xl font-black text-dark-surface mb-3">Play Crossle</h2>
-            <p class="text-dark-surface/60">Drag the letters to spell out <strong class="text-dark-surface">DCX</strong></p>
+            <h2 class="text-3xl lg:text-4xl font-serif font-medium text-ink mb-3">Spell DCX</h2>
+            <p class="text-ink-2">Drag through the letters to spell <strong class="text-ink">DCX</strong>. It's the same wheel as in the game.</p>
           </div>
 
           <div class="game-container" id="game-container">
             <div class="wheel-container" id="wheel-container">
               <svg class="connection-layer" viewBox="0 0 320 320">
-                <path id="connection-path" d="" stroke="#6366f1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path id="connection-path" d="" stroke="var(--color-red)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
               </svg>
               <button class="center-icon" id="shuffle-btn" title="Shuffle Letters" aria-label="Shuffle letters">
                 <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -113,7 +111,7 @@ const { Content } = await render(game);
     {galleryItems.length > 0 && (
       <Gallery
         items={galleryItems}
-        title="Media Gallery"
+        title="Gallery"
         subtitle={`A closer look at ${title}.`}
         sectionId="game-gallery"
       />
@@ -125,20 +123,20 @@ const { Content } = await render(game);
         <div class="grid lg:grid-cols-2 gap-16 items-start max-w-6xl mx-auto">
           <!-- Description -->
           <div>
-            <h2 class="text-3xl lg:text-4xl font-black text-dark-surface mb-8">About This Game</h2>
-            <div class="prose prose-lg max-w-none text-dark-surface/80 leading-relaxed">
+            <h2 class="text-3xl lg:text-4xl font-serif font-medium text-ink mb-8">About {title}</h2>
+            <div class="prose prose-lg max-w-none text-ink leading-relaxed">
               <Content />
             </div>
           </div>
 
           <!-- Features -->
           <div>
-            <h2 class="text-3xl lg:text-4xl font-black text-dark-surface mb-8">Features</h2>
+            <h2 class="text-3xl lg:text-4xl font-serif font-medium text-ink mb-8">Features</h2>
             <ul class="space-y-4">
               {features.map(feature => (
                 <li class="flex items-start gap-3">
-                  <Icon name="check-circle" class="w-6 h-6 text-primary shrink-0 mt-0.5" />
-                  <span class="text-dark-surface/80 leading-relaxed">{feature}</span>
+                  <Icon name="check-circle" class="w-6 h-6 text-red shrink-0 mt-0.5" />
+                  <span class="text-ink leading-relaxed">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -149,18 +147,18 @@ const { Content } = await render(game);
 
     <!-- Download CTA -->
     {(appStoreUrl || googlePlayUrl) && (
-      <section class="py-20 bg-dark-surface text-white">
+      <section class="py-20 bg-paper text-ink">
         <div class="container mx-auto px-6 text-center">
-          <h2 class="text-4xl font-black mb-4">Download {title}</h2>
-          <p class="text-white/70 mb-8 text-lg">Available now on iOS and Android — it's free!</p>
+          <h2 class="text-4xl font-serif font-medium mb-4">Get {title}</h2>
+          <p class="text-ink-2 mb-8 text-lg">Free on iOS and Android. No account needed for your first match.</p>
           <div class="flex flex-wrap gap-4 justify-center">
             {appStoreUrl && (
-              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" class="bg-primary text-dark-surface px-8 py-4 rounded-full font-bold text-base hover:opacity-90 transition-opacity">
+              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" class="bg-red text-white px-8 py-4 rounded-md font-bold text-base hover:bg-red-dark transition-opacity">
                 Download on App Store
               </a>
             )}
             {googlePlayUrl && (
-              <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" class="bg-primary text-dark-surface px-8 py-4 rounded-full font-bold text-base hover:opacity-90 transition-opacity">
+              <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" class="bg-red text-white px-8 py-4 rounded-md font-bold text-base hover:bg-red-dark transition-opacity">
                 Download on Google Play
               </a>
             )}
@@ -190,6 +188,7 @@ const { Content } = await render(game);
       var targetWord = 'DCX';
       var isDragging = false;
       var isShuffling = false;
+      var confettiColors = ['#c4262b', '#15140f', '#ebe8df'];
 
       var letterCircle = document.getElementById('letter-circle');
       var pathEl = document.getElementById('connection-path');
@@ -342,13 +341,13 @@ const { Content } = await render(game);
         var duration = 3000;
         var end = Date.now() + duration;
         (function frame() {
-          confetti({ particleCount: 7, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#6366f1', '#8b5cf6', '#d946ef'] });
-          confetti({ particleCount: 7, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#6366f1', '#8b5cf6', '#d946ef'] });
+          confetti({ particleCount: 7, angle: 60, spread: 55, origin: { x: 0 }, colors: confettiColors });
+          confetti({ particleCount: 7, angle: 120, spread: 55, origin: { x: 1 }, colors: confettiColors });
           if (Date.now() < end) requestAnimationFrame(frame);
         }());
-        confetti({ particleCount: 200, spread: 180, origin: { y: 0.5 }, startVelocity: 60, colors: ['#6366f1', '#8b5cf6', '#d946ef', '#ec4899', '#f43f5e'] });
+        confetti({ particleCount: 200, spread: 180, origin: { y: 0.5 }, startVelocity: 60, colors: confettiColors });
         setTimeout(function () {
-          confetti({ particleCount: 150, spread: 360, origin: { y: 0.5 }, shapes: ['circle'], colors: ['#6366f1', '#8b5cf6', '#d946ef'] });
+          confetti({ particleCount: 150, spread: 360, origin: { y: 0.5 }, shapes: ['circle'], colors: confettiColors });
         }, 400);
       }
     })();

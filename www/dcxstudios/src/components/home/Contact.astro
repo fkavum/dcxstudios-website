@@ -8,12 +8,12 @@ const methods = [
 ] as const;
 ---
 
-<section id="contact" class="py-20 lg:py-32 bg-background-light">
+<section id="contact" class="py-20 lg:py-32 bg-paper">
   <div class="container mx-auto px-6">
     <div class="text-center max-w-2xl mx-auto mb-16">
-      <h2 class="text-4xl lg:text-5xl font-black tracking-tight text-dark-surface mb-4">Let's Talk</h2>
-      <p class="text-lg text-dark-surface/60">
-        Have a question, feedback, or just want to say hi? We'd love to hear from you.
+      <h2 class="text-4xl lg:text-5xl font-serif font-medium tracking-tight text-ink mb-4">Say hi</h2>
+      <p class="text-lg text-ink-2">
+        Bug reports, feedback, business, or you just want to argue about word games. Email is fine. The Discord is where players hang out and where I post builds first.
       </p>
     </div>
 
@@ -23,15 +23,15 @@ const methods = [
           href={method.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="group p-6 rounded-2xl bg-white border border-gray-200 hover:border-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-1 text-center"
+          class="group p-6 rounded-lg bg-white border border-rule hover:border-red transition-all duration-300 hover:shadow-lg hover:-translate-y-1 text-center"
         >
-          <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-300">
-            <Icon name={method.icon} class="w-6 h-6 text-primary" />
+          <div class="w-12 h-12 rounded-xl bg-paper-2 flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-300">
+            <Icon name={method.icon} class="w-6 h-6 text-red" />
           </div>
-          <h3 class="text-sm font-bold text-dark-surface mb-1">{method.label}</h3>
-          <p class="text-dark-surface/60 text-sm">{method.value}</p>
+          <h3 class="text-sm font-bold text-ink mb-1">{method.label}</h3>
+          <p class="text-ink-2 text-sm">{method.value}</p>
           {method.label === 'Discord' && (
-            <p id="discord-member-count" class="text-xs text-dark-surface/40 mt-1"></p>
+            <p id="discord-member-count" class="text-xs text-ink-2 mt-1"></p>
           )}
         </a>
       ))}

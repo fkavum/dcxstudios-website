@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C — Red Poster · DCX Studios</title>
+<style>
+  /* ── Tokens ─────────────────────────────────────────────── */
+  :root {
+    --cream: #fbf7ee;
+    --black: #111111;
+    --grey: #5a5853;          /* secondary text, 7:1 on cream */
+    --red: #d9262e;           /* logo red, slightly deepened: white text on it passes AA */
+    --red-dark: #b51e25;
+    --yellow: #ffd23f;        /* kept only as a small highlight, never as a text color */
+    --line: #111111;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --max: 1140px;
+    --shadow: 6px 6px 0 var(--black);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--black); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .switch { font: 12px/1 var(--mono); background: #222; color: #bbb; padding: 8px 24px; display: flex; gap: 16px; }
+  .switch a { color: #fff; } .switch b { color: var(--yellow); font-weight: 500; }
+
+  /* ── Header ─────────────────────────────────────────────── */
+  header { border-bottom: 2px solid var(--line); background: var(--cream); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: -0.02em; font-size: 18px; }
+  .brand img { width: 34px; height: 34px; border-radius: 8px; }
+  nav a { text-decoration: none; margin-left: 24px; font-weight: 600; font-size: 15px; }
+  nav a:hover { color: var(--red); }
+  nav .cta { background: var(--black); color: #fff; padding: 8px 14px; border-radius: 6px; }
+  nav .cta:hover { background: var(--red); color: #fff; }
+
+  /* ── Hero ───────────────────────────────────────────────── */
+  .hero { padding: 80px 0 72px; border-bottom: 2px solid var(--line); position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .sticker { display: inline-block; background: var(--yellow); border: 2px solid var(--line); padding: 6px 12px; font: 700 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; transform: rotate(-2deg); margin-bottom: 26px; }
+  h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .95; letter-spacing: -0.04em; font-weight: 800; margin: 0 0 24px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lede { font-size: 20px; max-width: 30em; margin: 0 0 32px; color: var(--grey); }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 22px; border: 2px solid var(--line); border-radius: 8px; font-weight: 700; font-size: 15px; text-decoration: none; background: #fff; box-shadow: var(--shadow); transition: transform .1s, box-shadow .1s; }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 var(--black); }
+  .btn.primary { background: var(--red); color: #fff; }
+  .frame { justify-self: center; width: min(100%, 300px); border: 2px solid var(--line); border-radius: 32px; box-shadow: var(--shadow); background: #fff; padding: 8px; transform: rotate(3deg); }
+  .frame img { border-radius: 24px; }
+
+  /* ── Marquee-ish rail ───────────────────────────────────── */
+  .rail { background: var(--black); color: #fff; font: 700 14px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 14px 0; border-bottom: 2px solid var(--line); overflow: hidden; white-space: nowrap; }
+  .rail span { margin-right: 40px; }
+  .rail i { color: var(--yellow); font-style: normal; }
+
+  /* ── Sections ───────────────────────────────────────────── */
+  section { padding: 88px 0; }
+  .num { font: 700 13px/1 var(--mono); letter-spacing: .08em; color: var(--red); margin: 0 0 14px; text-transform: uppercase; }
+  h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 20px; }
+  h3 { font-size: 20px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.01em; }
+  p { margin: 0 0 1em; }
+  .lead { font-size: 19px; max-width: 34em; color: var(--grey); }
+
+  /* Game */
+  .game { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .shots img { border: 2px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+  .shots img:nth-child(2) { margin-top: 36px; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .tile { border: 2px solid var(--line); border-radius: 10px; padding: 16px; background: #fff; }
+  .tile b { display: block; font-weight: 800; margin-bottom: 4px; }
+  .tile span { font-size: 15px; color: var(--grey); }
+  .stores { margin-top: 28px; }
+
+  /* About: red block */
+  .about { background: var(--red); color: #fff; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+  .about .num { color: var(--yellow); }
+  .about .grid { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: start; }
+  .about p { font-size: 18px; max-width: 60ch; }
+  .about .photo { border: 2px solid var(--line); border-radius: 14px; box-shadow: 6px 6px 0 var(--black); transform: rotate(-2deg); background: #fff; padding: 8px; }
+  .about .photo img { border-radius: 8px; }
+  .about .photo figcaption { font: 600 13px/1.3 var(--mono); color: var(--black); padding: 10px 4px 2px; }
+  .facts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 620px; }
+  .facts li { background: var(--black); border-radius: 8px; padding: 14px; font-size: 14px; }
+  .facts li b { display: block; font-size: 22px; font-weight: 800; color: var(--yellow); margin-bottom: 2px; }
+
+  /* Contact */
+  .contact .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cbtn { border: 2px solid var(--line); border-radius: 10px; padding: 20px; background: #fff; text-decoration: none; box-shadow: var(--shadow); }
+  .cbtn:hover { transform: translate(2px,2px); box-shadow: 4px 4px 0 var(--black); }
+  .cbtn small { display: block; font: 700 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  .cbtn b { font-size: 17px; font-weight: 800; }
+
+  footer { border-top: 2px solid var(--line); padding: 28px 0 40px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { text-decoration: none; margin-right: 18px; font-weight: 600; } footer a:hover { color: var(--red); }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .game, .about .grid { grid-template-columns: 1fr; }
+    .frame { width: 220px; transform: none; }
+    .contact .row, .facts { grid-template-columns: 1fr; }
+    .about .photo { width: 240px; transform: none; }
+  }
+  @media (max-width: 640px) {
+    nav a:not(.cta) { display: none; }
+    .hero { padding: 48px 0 40px; }
+    .lede { font-size: 18px; }
+    .tiles { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <a href="mockup-a-paper.html">A · Paper &amp; Ink</a>
+  <a href="mockup-b-studio-dark.html">B · Studio Dark</a>
+  <span>Mockup <b>C · Red Poster</b> (light, bold, uses the logo's red)</span>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../../../www/dcxstudios/public/logo.png" alt="">DCX Studios</a>
+    <nav>
+      <a href="#crossle">Crossle</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#">Get Crossle</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="sticker">One-person studio · since 2022</div>
+      <h1>Word games you play <em>against someone.</em></h1>
+      <p class="lede">DCX Studios makes short, competitive mobile games. The first one is Crossle: a live crossword duel, free on iOS and Android.</p>
+      <div class="actions">
+        <a class="btn primary" href="#">Download Crossle</a>
+        <a class="btn" href="#about">Meet the developer</a>
+      </div>
+    </div>
+    <div class="frame"><img src="../../../www/dcxstudios/public/images/hero-mockup.png" alt="Crossle home screen"></div>
+  </div>
+</section>
+
+<div class="rail">
+  <span><i>★</i> 4.8 on the App Store</span><span><i>★</i> Founded 2022</span><span><i>★</i> Built by one developer</span><span><i>★</i> iOS + Android</span><span><i>★</i> Crossle v1.0.8</span><span><i>★</i> 4.8 on the App Store</span><span><i>★</i> Founded 2022</span>
+</div>
+
+<section id="crossle">
+  <div class="wrap">
+    <div class="game">
+      <div>
+        <p class="num">01 — The game</p>
+        <h2>Crossle</h2>
+        <p class="lead">Two players, one crossword board, a few minutes. You get matched with a real opponent, build words on the same grid, block each other, and spend a few power-ups when it counts.</p>
+        <div class="tiles">
+          <div class="tile"><b>Live opponents</b><span>Matched in seconds</span></div>
+          <div class="tile"><b>Shared board</b><span>Same tiles, both sides</span></div>
+          <div class="tile"><b>Power-ups</b><span>Block, swap, double</span></div>
+          <div class="tile"><b>Ranked ladder</b><span>Seasons and a global board</span></div>
+        </div>
+        <div class="actions stores">
+          <a class="btn primary" href="#">App Store</a>
+          <a class="btn" href="#">Google Play</a>
+        </div>
+      </div>
+      <div class="shots">
+        <img src="../../../www/dcxstudios/public/images/crossle-1.webp" alt="Ranking screen">
+        <img src="../../../www/dcxstudios/public/images/crossle-2.webp" alt="Crossle screenshot">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="num">02 — The studio</p>
+        <h2>It's one person.</h2>
+        <p>I'm Fatih. I spent seven years as an engineer at mobile game studios, most recently at Zynga, on backend systems for games with tens of millions of installs.</p>
+        <p>In 2022 I started DCX Studios to make the kind of game I'd want to play on a train: short, competitive, against real people. Crossle is the first one. I do the design, the Unity client, the .NET servers, and the deployment. When something breaks at 3am, I'm the one fixing it.</p>
+        <ul class="facts">
+          <li><b>7 yrs</b>in mobile games</li>
+          <li><b>50M+</b>installs on past titles</li>
+          <li><b>1</b>game shipped, next one in progress</li>
+        </ul>
+      </div>
+      <figure class="photo" style="margin:0">
+        <img src="../../../www/dcxstudios/public/images/developer.jpeg" alt="Fatih Kavum">
+        <figcaption>Fatih Kavum, founder</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="num">03 — Contact</p>
+    <h2>Say hi</h2>
+    <p class="lead" style="margin-bottom:32px">Bug reports, feedback, business, or you want to argue about word games. The Discord is where players hang out and where builds land first.</p>
+    <div class="row">
+      <a class="cbtn" href="mailto:dcxstudios@gmail.com"><small>Email</small><b>dcxstudios@gmail.com</b></a>
+      <a class="cbtn" href="#"><small>Discord</small><b>discord.gg/vsWZqhUHA8</b></a>
+      <a class="cbtn" href="#"><small>LinkedIn</small><b>dcx-studios</b></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 DCX Studios</div>
+    <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

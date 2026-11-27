@@ -23,7 +23,7 @@ When every site listed for an implementation is fully ✅ done, move its folder 
 **Active implementations:**
 - `implementations/portfolio-content/` — Fix placeholder description, GitHub icon, expand skills, add projects section (🔲 not started)
 - `implementations/white-mode/` — Soft off-white light mode + theme toggle for portfolio (✅ done, pending review)
-- `implementations/dcxstudios-identity/` — Rework hero + about section to have studio identity instead of single-game marketing (🔲 not started, content-bugs Bug 1 + 2 are done)
+- `implementations/dcxstudios-redesign/` — Paper & Ink theme (mockup A) + new copy applied to dcxstudios, layouts untouched (✅ done, pending review + deploy)
 
 ---
 

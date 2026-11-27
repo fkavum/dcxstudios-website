@@ -2,38 +2,36 @@
 import Icon from '../Icon.astro';
 
 const values = [
-  { icon: 'light-bulb', title: 'Innovation', description: 'We constantly push the boundaries of game design, exploring new mechanics and creative solutions.' },
-  { icon: 'heart', title: 'Passion', description: 'Every game we create is a labor of love, built by people who genuinely care about the craft.' },
-  { icon: 'users', title: 'Community', description: 'Our players are at the heart of everything we do. We listen, learn, and grow together.' },
-  { icon: 'sparkles', title: 'Quality', description: 'We never compromise on quality. Every detail matters, from gameplay to visuals to sound.' },
+  { icon: 'user-group', title: 'One developer', description: 'Game design, the Unity client, the .NET servers, and the deployment. If something breaks at 3am, I\'m the one fixing it.' },
+  { icon: 'check-circle', title: 'Seven years in mobile', description: 'Most recently at Zynga, on backend systems for games with tens of millions of installs. Before that, three smaller studios.' },
+  { icon: 'device-phone-mobile', title: 'One game shipped', description: 'Crossle, a live crossword duel, is on iOS and Android. It\'s free, and the ranked ladder is there if you want it.' },
+  { icon: 'puzzle-piece', title: 'The next one', description: 'In progress, no date yet. Same rule as the first: short, competitive, against real people.' },
 ] as const;
 ---
 
-<section id="about" class="py-20 lg:py-32 bg-dark-surface relative overflow-hidden text-white">
-  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
-  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/8 rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+<section id="about" class="py-20 lg:py-32 bg-paper relative overflow-hidden text-ink">
 
   <div class="container mx-auto px-6 relative z-10">
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 mb-6">
-        <Icon name="information-circle" class="w-4 h-4 text-white/60" />
-        <span class="text-sm font-medium text-white/60">About Us</span>
+      <div class="inline-flex items-center gap-2 px-0 py-0 mb-6">
+        <Icon name="information-circle" class="w-4 h-4 text-ink-2" />
+        <span class="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink-2">About</span>
       </div>
 
-      <h2 class="text-4xl lg:text-5xl font-black tracking-tight text-white mb-6">Crafting Games That Matter</h2>
-      <p class="text-lg text-white/70 leading-relaxed">
-        DCX Studios was born from a simple idea: games should be more than just entertainment—they should be experiences that stay with you. Founded in 2022, we're a passionate indie studio dedicated to creating unique, engaging experiences that bring joy to players worldwide.
+      <h2 class="text-4xl lg:text-5xl font-serif font-medium tracking-tight text-ink mb-6">Who's behind it</h2>
+      <p class="text-lg text-ink-2 leading-relaxed">
+        I'm Fatih. In 2022 I started DCX Studios to make the kind of game I'd actually want to play on a train: short, competitive, against real people. I'm not trying to build the next big studio. I'd rather ship one game I'm proud of, keep it running well, and then make the next one.
       </p>
     </div>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
       {values.map(value => (
-        <div class="group p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1">
-          <div class="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary transition-all duration-300">
-            <Icon name={value.icon} class="w-8 h-8 text-primary group-hover:text-dark-surface transition-colors duration-300" />
+        <div class="group p-8 rounded-xl bg-white border border-rule hover:border-red transition-all duration-300 hover:shadow-xl hover:shadow-ink/5 hover:-translate-y-1">
+          <div class="w-16 h-16 rounded-lg bg-paper-2 flex items-center justify-center mb-6 group-hover:bg-red transition-all duration-300">
+            <Icon name={value.icon} class="w-8 h-8 text-red group-hover:text-white transition-colors duration-300" />
           </div>
-          <h3 class="text-xl font-bold text-white mb-3">{value.title}</h3>
-          <p class="text-white/60 leading-relaxed">{value.description}</p>
+          <h3 class="text-xl font-bold text-ink mb-3">{value.title}</h3>
+          <p class="text-ink-2 leading-relaxed">{value.description}</p>
         </div>
       ))}
     </div>

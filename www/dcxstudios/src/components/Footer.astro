@@ -3,8 +3,7 @@ import Icon from './Icon.astro';
 import { getStudioLogo } from '../data/common';
 ---
 
-<footer class="bg-dark-surface border-t border-white/10 pt-16 pb-8 text-white relative overflow-hidden">
-  <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<footer class="bg-paper border-t border-rule pt-16 pb-8 text-ink relative overflow-hidden">
 
   <div class="container mx-auto px-6 relative z-10">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
@@ -14,15 +13,15 @@ import { getStudioLogo } from '../data/common';
           <img src={getStudioLogo()} alt="DCX Studios logo" class="size-10 rounded-xl object-cover" />
           <div class="font-bold text-xl tracking-tight">DCX Studios</div>
         </a>
-        <p class="text-white/50 leading-relaxed max-w-sm">
-          Creating memorable digital experiences. Follow us on our journey to redefine mobile gaming.
+        <p class="text-ink-2 leading-relaxed max-w-sm">
+          A one-person game studio. Crossle is the first game; the next one is in progress.
         </p>
         <div class="flex gap-4">
           <a
             href="https://www.linkedin.com/company/dcx-studios/"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-all duration-200"
+            class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-paper-2 text-ink-2 hover:underline transition-all duration-200"
             aria-label="LinkedIn"
           >
             <Icon name="linkedin" class="w-5 h-5" />
@@ -31,7 +30,7 @@ import { getStudioLogo } from '../data/common';
             href="https://discord.gg/vsWZqhUHA8"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-all duration-200"
+            class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-paper-2 text-ink-2 hover:underline transition-all duration-200"
             aria-label="Discord"
           >
             <Icon name="discord" class="w-5 h-5" />
@@ -44,40 +43,40 @@ import { getStudioLogo } from '../data/common';
 
       <!-- Explore Links -->
       <div class="lg:col-span-2">
-        <h4 class="font-bold text-lg mb-6 text-white">Explore</h4>
+        <h4 class="font-bold text-lg mb-6 text-ink">Explore</h4>
         <ul class="flex flex-col gap-4">
-          <li><a href="/#about" class="text-white/50 hover:text-primary transition-colors">About Us</a></li>
-          <li><a href="/#our-games" class="text-white/50 hover:text-primary transition-colors">Our Games</a></li>
-          <li><a href="/#contact" class="text-white/50 hover:text-primary transition-colors">Contact</a></li>
+          <li><a href="/#about" class="text-ink-2 hover:text-red transition-colors">About Us</a></li>
+          <li><a href="/#our-games" class="text-ink-2 hover:text-red transition-colors">Our Games</a></li>
+          <li><a href="/#contact" class="text-ink-2 hover:text-red transition-colors">Contact</a></li>
         </ul>
       </div>
 
       <!-- Legal Links -->
       <div class="lg:col-span-2">
-        <h4 class="font-bold text-lg mb-6 text-white">Legal</h4>
+        <h4 class="font-bold text-lg mb-6 text-ink">Legal</h4>
         <ul class="flex flex-col gap-4">
-          <li><a href="/privacy-policy" class="text-white/50 hover:text-primary transition-colors">Privacy Policy</a></li>
-          <li><a href="/terms" class="text-white/50 hover:text-primary transition-colors">Terms of Service</a></li>
-          <li><a href="/cookie-policy" class="text-white/50 hover:text-primary transition-colors">Cookie Policy</a></li>
+          <li><a href="/privacy-policy" class="text-ink-2 hover:text-red transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="text-ink-2 hover:text-red transition-colors">Terms of Service</a></li>
+          <li><a href="/cookie-policy" class="text-ink-2 hover:text-red transition-colors">Cookie Policy</a></li>
         </ul>
       </div>
 
       <!-- Contact -->
       <div class="lg:col-span-3">
-        <h4 class="font-bold text-lg mb-6 text-white">Get in Touch</h4>
-        <p class="text-accent-gray/60 mb-2">Have a question? Email us at</p>
-        <a href="mailto:dcxstudios@gmail.com" class="text-primary hover:text-white transition-colors font-medium text-lg">
+        <h4 class="font-bold text-lg mb-6 text-ink">Get in Touch</h4>
+        <p class="text-ink-2 mb-2">Email is the fastest way to reach me:</p>
+        <a href="mailto:dcxstudios@gmail.com" class="text-red hover:underline transition-colors font-medium text-lg">
           dcxstudios@gmail.com
         </a>
       </div>
     </div>
 
     <!-- Copyright -->
-    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-      <p class="text-white/40 text-sm">
+    <div class="border-t border-rule pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-ink-2 text-sm">
         &copy; {new Date().getFullYear()} DCX Studios. All rights reserved.
       </p>
-      <p class="text-white/40 text-xs">Made with ❤️ for gamers.</p>
+      <p class="text-ink-2 text-xs">Built and run by one developer.</p>
     </div>
   </div>
 </footer>

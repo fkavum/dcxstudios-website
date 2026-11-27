@@ -16,3 +16,9 @@
 - [ ] Build + verify on desktop and mobile
 
 ## Notes
+
+
+## Done via dcxstudios-redesign (2026-11-07)
+Option B for both: hero now carries a studio headline with Crossle as the visual; the four About cards
+were kept but rewritten with real facts (one developer, seven years in mobile, one game shipped, the next one).
+The "Founded in 2024" text no longer exists. Nothing left to do here.

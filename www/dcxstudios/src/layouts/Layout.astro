@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title,
-  description = 'Independent mobile game studio creating immersive experiences. Play Crossle, our daily word puzzle game on iOS & Android.',
+  description = 'DCX Studios is a one-person independent game studio founded in 2022. Its first game, Crossle, is a live crossword duel for iOS and Android.',
   ogImage = getStudioLogo(),
   preloadHero = false,
 } = Astro.props;
@@ -40,15 +40,9 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://dcxstudios.org');
     <link rel="apple-touch-icon" href={studioLogo} />
     {preloadHero && <link rel="preload" as="image" href="/images/hero-mockup.png" fetchpriority="high" />}
     <link rel="canonical" href={canonicalURL} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
     <title>{title}</title>
   </head>
-  <body class="bg-background-light font-sans text-dark-surface">
+  <body class="bg-paper font-sans text-ink">
     <Header />
     <main>
       <slot />

@@ -7,13 +7,28 @@ html { scroll-behavior: smooth; }
 @media (min-width: 1024px) { :root { --header-height: 81px; } }
 
 @theme {
-  --font-sans: 'Inter', sans-serif;
-  --color-primary: #ffdb2d;
-  --color-background-light: #f8f8f5;
-  --color-background-dark: #23220f;
-  --color-dark-surface: #181811;
-  --color-accent-gray: #e6e6db;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Paper & Ink palette (manager/implementations/dcxstudios-redesign/mockup-a-paper.html) */
+  --color-paper: #f6f4ee;      /* page background */
+  --color-paper-2: #ebe8df;    /* panels, hover */
+  --color-ink: #15140f;        /* text */
+  --color-ink-2: #4b4942;      /* secondary text, ~8:1 on paper */
+  --color-rule: #d6d2c6;       /* hairlines */
+  --color-red: #c4262b;        /* logo red, darkened so it passes as text on paper */
+  --color-red-dark: #a81f23;   /* hover */
 }
+
+/* ─── Prose (markdown game descriptions) ────────────────────── */
+.prose { line-height: 1.65; }
+.prose p { margin: 0 0 1em; }
+.prose h2 { font-family: var(--font-serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; letter-spacing: -0.01em; margin: 2em 0 0.6em; }
+.prose ul { list-style: disc; padding-left: 1.4em; margin: 0 0 1em; }
+.prose ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 1em; }
+.prose li { margin: 0.3em 0; }
+.prose strong { font-weight: 600; color: var(--color-ink); }
 
 /* ─── Game Wheel ─────────────────────────────────────────────── */
 .game-container {
@@ -50,15 +65,15 @@ html { scroll-behavior: smooth; }
   width: 60px;
   height: 60px;
   background: white;
-  border: 2px solid #e5e7eb;
+  border: 1px solid var(--color-rule);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   z-index: 10;
   font-size: 1.5rem;
-  color: #6366f1;
+  color: var(--color-red);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -90,13 +105,14 @@ html { scroll-behavior: smooth; }
   width: 60px;
   height: 60px;
   background: white;
-  border: 2px solid #e5e7eb;
+  border: 1px solid var(--color-rule);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
-  font-weight: bold;
+  font-weight: 600;
+  color: var(--color-ink);
   cursor: pointer;
   transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   left: 50%;
@@ -107,16 +123,16 @@ html { scroll-behavior: smooth; }
 }
 
 .letter-button:hover {
-  background: #f3f4f6;
+  background: var(--color-paper-2);
   transform: translate(var(--x), var(--y)) scale(1.1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .letter-button.selected {
-  background: #6366f1;
+  background: var(--color-red);
   color: white;
-  border-color: #4f46e5;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+  border-color: var(--color-red-dark);
+  box-shadow: 0 4px 12px rgba(196, 38, 43, 0.35);
 }
 
 .selected-word {
@@ -136,7 +152,7 @@ html { scroll-behavior: smooth; }
 .letter-chip {
   width: 50px;
   height: 50px;
-  background: #6366f1;
+  background: var(--color-red);
   color: white;
   border-radius: 0.5rem;
   display: flex;
@@ -144,7 +160,7 @@ html { scroll-behavior: smooth; }
   justify-content: center;
   font-size: 1.5rem;
   font-weight: bold;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 2px 8px rgba(196, 38, 43, 0.3);
   animation: slideIn 0.3s ease;
 }
 
@@ -164,19 +180,19 @@ html { scroll-behavior: smooth; }
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%);
+  background: var(--color-rule);
   border-radius: 10px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #9ca3af 0%, #6b7280 100%);
+  background: var(--color-ink-2);
 }
 
 .scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: #d1d5db transparent;
+  scrollbar-color: var(--color-rule) transparent;
 }
 
 /* ─── Gallery hover arrows ───────────────────────────────────── */

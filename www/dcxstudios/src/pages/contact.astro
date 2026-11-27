@@ -11,30 +11,28 @@ const methods = [
 
 <Layout
   title="Contact Us — DCX Studios"
-  description="Get in touch with DCX Studios. Report bugs, share feedback, or propose collaborations."
+  description="Get in touch with DCX Studios: bug reports, feedback, or business."
 >
   <div class="min-h-screen">
     <!-- Hero -->
-    <section class="relative bg-dark-surface text-white py-20 lg:py-32 overflow-hidden">
-      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+    <section class="relative bg-paper text-ink py-20 lg:py-32 overflow-hidden">
 
       <div class="container mx-auto px-6 relative z-10">
         <div class="max-w-4xl mx-auto text-center">
-          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm mb-6">
+          <div class="inline-flex items-center gap-2 px-0 py-0 mb-6">
             <Icon name="chat-bubble-left-right" class="w-4 h-4" />
-            <span class="text-sm font-medium">Get In Touch</span>
+            <span class="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink-2">Contact</span>
           </div>
-          <h1 class="text-5xl lg:text-7xl font-black leading-tight tracking-tight mb-6">Let's Talk</h1>
-          <p class="text-xl text-white/80 leading-relaxed max-w-2xl mx-auto">
-            Have a question, feedback, or just want to say hi? We'd love to hear from you.
+          <h1 class="text-5xl lg:text-7xl font-serif font-medium leading-tight tracking-tight mb-6">Say hi</h1>
+          <p class="text-xl text-ink/80 leading-relaxed max-w-2xl mx-auto">
+            Bug reports, feedback, business, or you just want to argue about word games. Email is fine. The Discord is where players hang out and where I post builds first.
           </p>
         </div>
       </div>
     </section>
 
     <!-- Contact Methods -->
-    <section class="py-20 bg-background-light">
+    <section class="py-20 bg-paper">
       <div class="container mx-auto px-6">
         <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {methods.map(method => (
@@ -42,13 +40,13 @@ const methods = [
               href={method.href}
               target="_blank"
               rel="noopener noreferrer"
-              class="group p-8 rounded-3xl bg-white border border-gray-200 hover:border-primary transition-all duration-300 hover:shadow-xl hover:-translate-y-1 text-center"
+              class="group p-8 rounded-xl bg-white border border-rule hover:border-red transition-all duration-300 hover:shadow-xl hover:-translate-y-1 text-center"
             >
-              <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
-                <Icon name={method.icon} class="w-8 h-8 text-primary" />
+              <div class="w-16 h-16 rounded-lg bg-paper-2 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
+                <Icon name={method.icon} class="w-8 h-8 text-red" />
               </div>
-              <h3 class="text-lg font-bold text-dark-surface mb-2">{method.label}</h3>
-              <p class="text-dark-surface/70">{method.value}</p>
+              <h3 class="text-lg font-bold text-ink mb-2">{method.label}</h3>
+              <p class="text-ink-2">{method.value}</p>
             </a>
           ))}
         </div>

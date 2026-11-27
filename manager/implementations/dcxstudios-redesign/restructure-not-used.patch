@@ -1,0 +1,2470 @@
+diff --git a/www/dcxstudios/src/components/Button.astro b/www/dcxstudios/src/components/Button.astro
+new file mode 100644
+index 0000000..3aa7769
+--- /dev/null
++++ b/www/dcxstudios/src/components/Button.astro
+@@ -0,0 +1,31 @@
++---
++/**
++ * Site-wide button / link styles.
++ * - primary: red fill, white text (one per view, the main action)
++ * - ghost: outlined, ink text
++ * - text: underlined inline link
++ */
++interface Props {
++  href: string;
++  variant?: 'primary' | 'ghost' | 'text';
++  external?: boolean;
++  class?: string;
++}
++
++const { href, variant = 'ghost', external = false, class: extra = '' } = Astro.props;
++
++const base = 'inline-flex items-center justify-center gap-2 rounded-md font-semibold text-[15px] leading-none px-5 py-3 border transition-colors duration-150';
++const variants = {
++  primary: `${base} bg-red border-red text-white hover:bg-red-dark hover:border-red-dark`,
++  ghost: `${base} border-ink text-ink hover:bg-paper-2`,
++  text: 'inline-flex items-center gap-1 text-[15px] font-medium underline underline-offset-4 decoration-ink-2/60 hover:decoration-ink transition-colors',
++} as const;
++---
++
++<a
++  href={href}
++  class={`${variants[variant]} ${extra}`}
++  {...external ? { target: '_blank', rel: 'noopener noreferrer' } : {}}
++>
++  <slot />
++</a>
+diff --git a/www/dcxstudios/src/components/Footer.astro b/www/dcxstudios/src/components/Footer.astro
+index 1f9b9cf..bfa8ea5 100644
+--- a/www/dcxstudios/src/components/Footer.astro
++++ b/www/dcxstudios/src/components/Footer.astro
+@@ -1,83 +1,14 @@
+ ---
+-import Icon from './Icon.astro';
+-import { getStudioLogo } from '../data/common';
++import { site, legalLinks } from '../data/site';
+ ---
+ 
+-<footer class="bg-dark-surface border-t border-white/10 pt-16 pb-8 text-white relative overflow-hidden">
+-  <div class="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+-
+-  <div class="container mx-auto px-6 relative z-10">
+-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+-      <!-- Logo & Description -->
+-      <div class="lg:col-span-4 flex flex-col gap-6">
+-        <a href="/" class="flex gap-2 items-center">
+-          <img src={getStudioLogo()} alt="DCX Studios logo" class="size-10 rounded-xl object-cover" />
+-          <div class="font-bold text-xl tracking-tight">DCX Studios</div>
+-        </a>
+-        <p class="text-white/50 leading-relaxed max-w-sm">
+-          Creating memorable digital experiences. Follow us on our journey to redefine mobile gaming.
+-        </p>
+-        <div class="flex gap-4">
+-          <a
+-            href="https://www.linkedin.com/company/dcx-studios/"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-            class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-all duration-200"
+-            aria-label="LinkedIn"
+-          >
+-            <Icon name="linkedin" class="w-5 h-5" />
+-          </a>
+-          <a
+-            href="https://discord.gg/vsWZqhUHA8"
+-            target="_blank"
+-            rel="noopener noreferrer"
+-            class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-all duration-200"
+-            aria-label="Discord"
+-          >
+-            <Icon name="discord" class="w-5 h-5" />
+-          </a>
+-        </div>
+-      </div>
+-
+-      <!-- Spacer -->
+-      <div class="hidden lg:block lg:col-span-1"></div>
+-
+-      <!-- Explore Links -->
+-      <div class="lg:col-span-2">
+-        <h4 class="font-bold text-lg mb-6 text-white">Explore</h4>
+-        <ul class="flex flex-col gap-4">
+-          <li><a href="/#about" class="text-white/50 hover:text-primary transition-colors">About Us</a></li>
+-          <li><a href="/#our-games" class="text-white/50 hover:text-primary transition-colors">Our Games</a></li>
+-          <li><a href="/#contact" class="text-white/50 hover:text-primary transition-colors">Contact</a></li>
+-        </ul>
+-      </div>
+-
+-      <!-- Legal Links -->
+-      <div class="lg:col-span-2">
+-        <h4 class="font-bold text-lg mb-6 text-white">Legal</h4>
+-        <ul class="flex flex-col gap-4">
+-          <li><a href="/privacy-policy" class="text-white/50 hover:text-primary transition-colors">Privacy Policy</a></li>
+-          <li><a href="/terms" class="text-white/50 hover:text-primary transition-colors">Terms of Service</a></li>
+-          <li><a href="/cookie-policy" class="text-white/50 hover:text-primary transition-colors">Cookie Policy</a></li>
+-        </ul>
+-      </div>
+-
+-      <!-- Contact -->
+-      <div class="lg:col-span-3">
+-        <h4 class="font-bold text-lg mb-6 text-white">Get in Touch</h4>
+-        <p class="text-accent-gray/60 mb-2">Have a question? Email us at</p>
+-        <a href="mailto:dcxstudios@gmail.com" class="text-primary hover:text-white transition-colors font-medium text-lg">
+-          dcxstudios@gmail.com
+-        </a>
+-      </div>
+-    </div>
+-
+-    <!-- Copyright -->
+-    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+-      <p class="text-white/40 text-sm">
+-        &copy; {new Date().getFullYear()} DCX Studios. All rights reserved.
+-      </p>
+-      <p class="text-white/40 text-xs">Made with ❤️ for gamers.</p>
+-    </div>
++<footer class="border-t border-rule pt-7 pb-10 text-sm text-ink-2">
++  <div class="container mx-auto px-5 lg:px-6 flex flex-wrap justify-between gap-3">
++    <p class="m-0">&copy; {new Date().getFullYear()} {site.name}</p>
++    <ul class="flex gap-5 m-0 p-0 list-none">
++      {legalLinks.map(link => (
++        <li><a href={link.href} class="hover:underline underline-offset-4">{link.label}</a></li>
++      ))}
++    </ul>
+   </div>
+ </footer>
+diff --git a/www/dcxstudios/src/components/Gallery.astro b/www/dcxstudios/src/components/Gallery.astro
+index 808a423..f7acbea 100644
+--- a/www/dcxstudios/src/components/Gallery.astro
++++ b/www/dcxstudios/src/components/Gallery.astro
+@@ -1,4 +1,6 @@
+ ---
++import SectionHead from './SectionHead.astro';
++
+ export interface GalleryItem {
+   id: string;
+   path: string;
+@@ -11,144 +13,61 @@ export interface GalleryItem {
+   tag?: string;
+ }
+ 
+-export interface GameInfo {
+-  name: string;
+-  slug: string;
+-  icon: string;
+-  tagline: string;
+-  description: string;
+-  appStoreUrl?: string;
+-  googlePlayUrl?: string;
+-  webUrl?: string;
+-}
+-
+ interface Props {
+   items: GalleryItem[];
+   sectionId?: string;
+-  game?: GameInfo;
++  label?: string;
++  title?: string;
+ }
+ 
+-const { items, sectionId = 'gallery-app', game } = Astro.props;
++const { items, sectionId = 'gallery-app', label = 'Gallery', title } = Astro.props;
+ ---
+ 
+-<section id={sectionId} class="bg-background-light w-full py-16 lg:py-24">
+-  <div class="container mx-auto px-6">
+-
+-    <!-- Section badge -->
+-    <div class="text-center mb-10 lg:mb-12">
+-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-surface/5 border border-dark-surface/10 mb-2">
+-        <span class="text-sm font-medium text-dark-surface/60">Featured Game</span>
+-      </div>
+-    </div>
++<section id={sectionId} class="w-full py-16 lg:py-20 border-b border-rule">
++  <div class="container mx-auto px-5 lg:px-6">
+ 
+-    {game && (
+-      <!-- Game info card -->
+-      <div class="flex flex-col sm:flex-row items-start gap-5 mb-12 p-6 lg:p-8 rounded-3xl bg-white border border-gray-200 shadow-sm">
+-        <img
+-          src={game.icon}
+-          alt={game.name + ' icon'}
+-          class="w-16 h-16 rounded-2xl shadow-sm shrink-0"
+-          loading="lazy"
+-        />
+-        <div class="flex-1 min-w-0">
+-          <h2 class="text-3xl lg:text-4xl font-black text-dark-surface leading-tight">{game.name}</h2>
+-          <p class="text-primary font-semibold text-sm mt-1 mb-3">{game.tagline}</p>
+-          <p class="text-dark-surface/70 text-base leading-relaxed mb-5 max-w-2xl">{game.description}</p>
+-
+-          <!-- Store / web links -->
+-          <div class="flex flex-wrap gap-3">
+-            {game.appStoreUrl && (
+-              <a
+-                href={game.appStoreUrl}
+-                target="_blank"
+-                rel="noopener noreferrer"
+-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-dark-surface text-white text-sm font-semibold hover:opacity-80 transition-opacity"
+-              >
+-                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 16 16">
+-                  <path d="M11.182.008C11.148-.03 9.923.023 8.857 1.18c-1.066 1.156-.902 2.482-.878 2.516s1.52.087 2.475-1.258.762-2.391.728-2.43m3.314 11.733c-.048-.096-2.325-1.234-2.113-3.422s1.675-2.789 1.698-2.854-.597-.79-1.254-1.157a3.7 3.7 0 0 0-1.563-.434c-.108-.003-.483-.095-1.254.116-.508.139-1.653.589-1.968.607-.316.018-1.256-.522-2.267-.665-.647-.125-1.333.131-1.824.328-.49.196-1.422.754-2.074 2.237-.652 1.482-.311 3.83-.067 4.56s.625 1.924 1.273 2.796c.576.984 1.34 1.667 1.659 1.899s1.219.386 1.843.067c.502-.308 1.408-.485 1.766-.472.357.013 1.061.154 1.782.539.571.197 1.111.115 1.652-.105.541-.221 1.324-1.059 2.238-2.758q.52-1.185.473-1.282"/>
+-                </svg>
+-                App Store
+-              </a>
+-            )}
+-            {game.googlePlayUrl && (
+-              <a
+-                href={game.googlePlayUrl}
+-                target="_blank"
+-                rel="noopener noreferrer"
+-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-dark-surface text-white text-sm font-semibold hover:opacity-80 transition-opacity"
+-              >
+-                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 16 16">
+-                  <path d="M14.222 9.374c1.037-.61 1.037-2.137 0-2.748L11.528 5.04 8.32 8l3.207 2.96zm-3.595 2.116L7.583 8.68 1.03 14.73c.201 1.029 1.36 1.61 2.303 1.055zM1 13.396V2.603L6.846 8zM1.03 1.27l6.553 6.05 3.044-2.81L3.333.215C2.39-.341 1.231.24 1.03 1.27"/>
+-                </svg>
+-                Google Play
+-              </a>
+-            )}
+-            {game.webUrl && (
+-              <a
+-                href={game.webUrl}
+-                target="_blank"
+-                rel="noopener noreferrer"
+-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-dark-surface/20 text-dark-surface text-sm font-semibold hover:bg-dark-surface hover:text-white transition-all"
+-              >
+-                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253M3 12c0 .778.099 1.533.284 2.253"/>
+-                </svg>
+-                Game Website
+-              </a>
+-            )}
+-            {game.slug && (
+-              <a
+-                href={`/games/${game.slug}`}
+-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-primary/40 text-primary text-sm font-semibold hover:bg-primary hover:text-dark-surface transition-all"
+-              >
+-                View Details →
+-              </a>
+-            )}
+-          </div>
+-        </div>
+-      </div>
+-    )}
++    {title && <SectionHead label={label} title={title} />}
+ 
+     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_270px] items-start">
+       <!-- Main Display -->
+-      <div class="rounded-3xl overflow-hidden bg-white border border-gray-200 shadow-lg gallery-hover-group">
++      <div class="rounded-xl overflow-hidden bg-white border border-rule gallery-hover-group">
+         <div
+-          class="relative bg-gradient-to-br from-accent-gray to-gray-100 flex items-center justify-center overflow-hidden"
++          class="relative bg-paper-2 flex items-center justify-center overflow-hidden"
+           style="height: min(60svh, 600px);"
+         >
+           <div id={`${sectionId}-main`} class="relative w-full h-full flex items-center justify-center"></div>
+ 
+           <button
+             id={`${sectionId}-prev`}
+-            class="gallery-nav-arrow absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm shadow-lg border border-gray-200 items-center justify-center hover:scale-110 transition-transform z-10"
++            class="gallery-nav-arrow absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow border border-rule items-center justify-center hover:bg-paper-2 transition-colors z-10"
+             aria-label="Previous"
+             style="display: none;"
+           >
+-            <svg class="w-6 h-6 text-dark-surface" fill="none" stroke="currentColor" viewBox="0 0 24 24">
++            <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+             </svg>
+           </button>
+ 
+           <button
+             id={`${sectionId}-next`}
+-            class="gallery-nav-arrow absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm shadow-lg border border-gray-200 items-center justify-center hover:scale-110 transition-transform z-10"
++            class="gallery-nav-arrow absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white shadow border border-rule items-center justify-center hover:bg-paper-2 transition-colors z-10"
+             aria-label="Next"
+           >
+-            <svg class="w-6 h-6 text-dark-surface" fill="none" stroke="currentColor" viewBox="0 0 24 24">
++            <svg class="w-6 h-6 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+             </svg>
+           </button>
+ 
+           <div
+             id={`${sectionId}-counter`}
+-            class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-sm font-medium z-10"
++            class="absolute top-4 right-4 px-3 py-1.5 rounded-md bg-ink/70 text-white text-xs font-mono z-10"
+           >
+             1 / {items.length}
+           </div>
+         </div>
+ 
+         <!-- Info Panel -->
+-        <div id={`${sectionId}-info`} class="px-6 py-5 border-t border-gray-100 min-h-[88px]"></div>
++        <div id={`${sectionId}-info`} class="px-6 py-5 border-t border-rule min-h-[88px]"></div>
+       </div>
+ 
+       <!-- Thumbnails (scrollable) -->
+@@ -160,7 +79,7 @@ const { items, sectionId = 'gallery-app', game } = Astro.props;
+     </div>
+ 
+     <div class="mt-6 text-center">
+-      <p class="text-xs text-dark-surface/40">Use arrow keys to navigate • Click thumbnails to select</p>
++      <p class="text-xs text-ink-2">Arrow keys or thumbnails to switch</p>
+     </div>
+ 
+   </div>
+@@ -210,7 +129,7 @@ const { items, sectionId = 'gallery-app', game } = Astro.props;
+             var btn = document.createElement('button');
+             btn.setAttribute('aria-label', 'Play video');
+             btn.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.25);z-index:20;cursor:pointer;border:none;width:100%;';
+-            btn.innerHTML = '<div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.25)"><svg width="28" height="28" fill="#181811" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';
++            btn.innerHTML = '<div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.25)"><svg width="28" height="28" fill="#15140f" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';
+             btn.addEventListener('click', function () { video.play(); btn.remove(); }, { once: true });
+             mainEl.appendChild(btn);
+           });
+@@ -235,18 +154,18 @@ const { items, sectionId = 'gallery-app', game } = Astro.props;
+       var tag = item.tag || (item.type === 'video' ? 'Video' : 'Screenshot');
+       var isVideo = item.type === 'video';
+       var iconSvg = isVideo
+-        ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-dark-surface" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.328l5.603 3.113z"/></svg>'
+-        : '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-dark-surface" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>';
++        ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.328l5.603 3.113z"/></svg>'
++        : '<svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>';
+ 
+       infoEl.innerHTML =
+         '<div class="flex items-start gap-4">' +
+-          '<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">' + iconSvg + '</div>' +
++          '<div class="w-10 h-10 rounded-lg bg-paper-2 flex items-center justify-center shrink-0 mt-0.5">' + iconSvg + '</div>' +
+           '<div class="flex-1 min-w-0">' +
+             '<div class="flex items-center gap-2 mb-1">' +
+-              '<h3 class="font-bold text-dark-surface text-base">' + item.header + '</h3>' +
+-              '<span class="text-xs font-medium px-2 py-0.5 rounded-full bg-accent-gray text-dark-surface/60 shrink-0">' + tag + '</span>' +
++              '<h3 class="font-semibold text-ink text-base">' + item.header + '</h3>' +
++              '<span class="text-xs font-mono px-2 py-0.5 rounded bg-paper-2 text-ink-2 shrink-0">' + tag + '</span>' +
+             '</div>' +
+-            '<p class="text-sm text-dark-surface/60 leading-relaxed">' + item.description + '</p>' +
++            '<p class="text-sm text-ink-2 leading-relaxed">' + item.description + '</p>' +
+           '</div>' +
+         '</div>';
+     }
+@@ -256,10 +175,10 @@ const { items, sectionId = 'gallery-app', game } = Astro.props;
+       galleryItems.forEach(function (item) {
+         var btn = document.createElement('button');
+         btn.dataset.thumbId = item.id;
+-        btn.className = 'group shrink-0 lg:w-full w-36 text-left rounded-2xl overflow-hidden bg-white border-2 shadow-md transition-all duration-300 focus:outline-none border-gray-200 hover:border-gray-300 hover:shadow-lg hover:scale-[1.02]';
++        btn.className = 'group shrink-0 lg:w-full w-36 text-left rounded-lg overflow-hidden bg-white border transition-colors duration-200 focus:outline-none border-rule hover:border-ink-2';
+ 
+         var mediaWrap = document.createElement('div');
+-        mediaWrap.className = 'w-full h-36 bg-gradient-to-br from-accent-gray to-gray-100 overflow-hidden flex items-center justify-center';
++        mediaWrap.className = 'w-full h-36 bg-paper-2 overflow-hidden flex items-center justify-center';
+ 
+         var mediaEl;
+         if (item.type === 'video') {
+@@ -277,14 +196,14 @@ const { items, sectionId = 'gallery-app', game } = Astro.props;
+           mediaEl.src = item.path;
+           mediaEl.alt = item.alttext;
+         }
+-        mediaEl.className = 'w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 brightness-90 group-hover:brightness-100';
++        mediaEl.className = 'w-full h-full object-contain';
+         mediaWrap.appendChild(mediaEl);
+         btn.appendChild(mediaWrap);
+ 
+         var titleWrap = document.createElement('div');
+         titleWrap.className = 'px-3 py-2.5';
+         var p = document.createElement('p');
+-        p.className = 'text-xs font-semibold transition-colors duration-200 line-clamp-2 text-dark-surface group-hover:text-primary';
++        p.className = 'text-xs font-semibold transition-colors duration-200 line-clamp-2 text-ink';
+         p.textContent = item.header;
+         titleWrap.appendChild(p);
+         btn.appendChild(titleWrap);
+@@ -303,19 +222,15 @@ const { items, sectionId = 'gallery-app', game } = Astro.props;
+       thumbs.forEach(function (btn) {
+         var isSelected = btn.dataset.thumbId === selectedId;
+         if (isSelected) {
+-          btn.classList.add('ring-2', 'ring-primary', 'border-primary', 'scale-[1.02]');
+-          btn.classList.remove('border-gray-200');
++          btn.classList.add('border-red', 'ring-1', 'ring-red');
++          btn.classList.remove('border-rule');
+           var p = btn.querySelector('p');
+-          if (p) { p.classList.add('text-primary'); p.classList.remove('text-dark-surface'); }
+-          var media = btn.querySelector('img, video');
+-          if (media) { media.classList.add('brightness-100'); media.classList.remove('brightness-90'); }
++          if (p) { p.classList.add('text-red'); p.classList.remove('text-ink'); }
+         } else {
+-          btn.classList.remove('ring-2', 'ring-primary', 'border-primary', 'scale-[1.02]');
+-          btn.classList.add('border-gray-200');
++          btn.classList.remove('border-red', 'ring-1', 'ring-red');
++          btn.classList.add('border-rule');
+           var p = btn.querySelector('p');
+-          if (p) { p.classList.remove('text-primary'); p.classList.add('text-dark-surface'); }
+-          var media = btn.querySelector('img, video');
+-          if (media) { media.classList.remove('brightness-100'); media.classList.add('brightness-90'); }
++          if (p) { p.classList.remove('text-red'); p.classList.add('text-ink'); }
+         }
+       });
+     }
+diff --git a/www/dcxstudios/src/components/GameCard.astro b/www/dcxstudios/src/components/GameCard.astro
+deleted file mode 100644
+index 21fb35f..0000000
+--- a/www/dcxstudios/src/components/GameCard.astro
++++ /dev/null
+@@ -1,46 +0,0 @@
+----
+-import type { CollectionEntry } from 'astro:content';
+-import Icon from './Icon.astro';
+-import { getGameIcon } from '../data/common';
+-
+-interface Props {
+-  game: CollectionEntry<'games'>;
+-}
+-
+-const { game } = Astro.props;
+-const { title, subtitle, cardImage, shortDescription } = game.data;
+-const icon = getGameIcon(game.id);
+----
+-
+-<a
+-  href={`/games/${game.id}`}
+-  class="group block rounded-3xl bg-white border border-gray-200 hover:border-primary hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+->
+-  {cardImage && (
+-    <div class="w-full h-56 bg-gradient-to-br from-accent-gray to-gray-100 overflow-hidden flex items-center justify-center">
+-      <img
+-        src={cardImage}
+-        alt={title}
+-        class="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+-        loading="lazy"
+-      />
+-    </div>
+-  )}
+-
+-  <div class="p-6">
+-    <div class="flex items-start gap-4 mb-4">
+-      <img src={icon} alt={title + ' icon'} class="w-14 h-14 rounded-2xl object-cover shadow-sm shrink-0" />
+-      <div>
+-        <h3 class="text-xl font-bold text-dark-surface">{title}</h3>
+-        <p class="text-primary font-semibold text-sm">{subtitle}</p>
+-      </div>
+-    </div>
+-
+-    <p class="text-dark-surface/70 text-sm leading-relaxed mb-5">{shortDescription}</p>
+-
+-    <span class="inline-flex items-center gap-1.5 text-primary font-semibold text-sm group-hover:gap-3 transition-all duration-200">
+-      View Game
+-      <Icon name="arrow-right" class="w-4 h-4" />
+-    </span>
+-  </div>
+-</a>
+diff --git a/www/dcxstudios/src/components/Header.astro b/www/dcxstudios/src/components/Header.astro
+index b5ea47c..5c6615e 100644
+--- a/www/dcxstudios/src/components/Header.astro
++++ b/www/dcxstudios/src/components/Header.astro
+@@ -1,32 +1,26 @@
+ ---
+ import Icon from './Icon.astro';
+ import { getStudioLogo } from '../data/common';
+-
+-const navLinks = [
+-  { href: '/#gallery-app', label: 'Gallery', section: 'gallery-app' },
+-  { href: '/#our-games', label: 'Games', section: 'our-games' },
+-  { href: '/#about', label: 'About', section: 'about' },
+-  { href: '/#contact', label: 'Contact', section: 'contact' },
+-];
++import { site, navLinks } from '../data/site';
+ ---
+ 
+-<header class="w-full backdrop-blur-md bg-white/95 border-b border-gray-200 sticky top-0 z-[80]">
+-  <div class="container mx-auto px-4 lg:px-6 py-3 lg:py-4 flex items-center justify-between relative z-[80]">
++<header class="w-full bg-paper border-b border-rule sticky top-0 z-[80]">
++  <div class="container mx-auto px-5 lg:px-6 h-[68px] flex items-center justify-between relative z-[80]">
+     <!-- Logo -->
+-    <a href="/" class="flex gap-2 items-center">
+-      <img src={getStudioLogo()} alt="DCX Studios logo" class="size-11 rounded-xl object-cover" />
+-      <div class="font-bold text-xl">DCX Studios</div>
++    <a href="/" class="flex gap-2.5 items-center font-semibold tracking-tight">
++      <img src={getStudioLogo()} alt="" width="32" height="32" class="size-8 rounded-lg object-cover" />
++      <span>{site.name}</span>
+     </a>
+ 
+     <!-- Desktop Menu -->
+     <nav class="hidden md:block">
+-      <ul class="flex space-x-6">
++      <ul class="flex gap-7">
+         {navLinks.map(link => (
+           <li>
+             <a
+               href={link.href}
+               data-section={link.section}
+-              class="nav-link text-dark-surface/60 hover:text-dark-surface transition-colors duration-200 font-medium"
++              class="nav-link text-[15px] text-ink-2 hover:text-ink transition-colors duration-150"
+             >
+               {link.label}
+             </a>
+@@ -35,40 +29,38 @@ const navLinks = [
+       </ul>
+     </nav>
+ 
+-    <div class="flex items-center gap-3">
+-      <!-- Mobile Menu Toggle -->
+-      <button
+-        id="mobile-menu-toggle"
+-        type="button"
+-        class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors duration-200 relative z-[80]"
+-        aria-label="Toggle menu"
+-      >
+-        <span id="icon-menu">
+-          <Icon name="bars-3" class="w-6 h-6 text-dark-surface" />
+-        </span>
+-        <span id="icon-close" class="hidden">
+-          <Icon name="x-mark" class="w-6 h-6 text-dark-surface" />
+-        </span>
+-      </button>
+-    </div>
++    <!-- Mobile Menu Toggle -->
++    <button
++      id="mobile-menu-toggle"
++      type="button"
++      class="md:hidden w-10 h-10 -mr-2 flex items-center justify-center rounded-md hover:bg-paper-2 transition-colors duration-150 relative z-[80]"
++      aria-label="Toggle menu"
++    >
++      <span id="icon-menu">
++        <Icon name="bars-3" class="w-6 h-6 text-ink" />
++      </span>
++      <span id="icon-close" class="hidden">
++        <Icon name="x-mark" class="w-6 h-6 text-ink" />
++      </span>
++    </button>
+   </div>
+ </header>
+ 
+ <!-- Mobile Menu Overlay & Drawer -->
+ <div
+   id="mobile-menu-overlay"
+-  class="mobile-menu-overlay fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] md:hidden"
++  class="mobile-menu-overlay fixed inset-0 bg-ink/40 z-[60] md:hidden"
+ ></div>
+ <nav
+   id="mobile-menu-drawer"
+-  class="mobile-menu-drawer fixed top-0 left-0 bottom-0 w-72 bg-white z-[70] md:hidden overflow-y-auto pt-[73px] shadow-2xl"
++  class="mobile-menu-drawer fixed top-0 left-0 bottom-0 w-72 bg-paper border-r border-rule z-[70] md:hidden overflow-y-auto pt-[68px]"
+ >
+-  <ul class="flex flex-col p-6 space-y-1">
++  <ul class="flex flex-col p-4">
+     {navLinks.map(link => (
+       <li>
+         <a
+           href={link.href}
+-          class="mobile-link block text-dark-surface hover:text-primary transition-colors duration-200 font-semibold text-lg py-4 px-4 rounded-xl hover:bg-gray-50 active:bg-gray-100"
++          class="mobile-link block text-ink text-lg font-medium py-3.5 px-3 rounded-md hover:bg-paper-2 border-b border-rule last:border-0"
+         >
+           {link.label}
+         </a>
+@@ -87,36 +79,18 @@ const navLinks = [
+ 
+   let isOpen = false;
+ 
+-  function toggleMenu() {
+-    isOpen = !isOpen;
+-    if (isOpen) {
+-      overlay!.classList.add('open');
+-      drawer!.classList.add('open');
+-      iconMenu!.classList.add('hidden');
+-      iconClose!.classList.remove('hidden');
+-      document.body.style.overflow = 'hidden';
+-    } else {
+-      overlay!.classList.remove('open');
+-      drawer!.classList.remove('open');
+-      iconMenu!.classList.remove('hidden');
+-      iconClose!.classList.add('hidden');
+-      document.body.style.overflow = '';
+-    }
++  function setMenu(open: boolean) {
++    isOpen = open;
++    overlay!.classList.toggle('open', open);
++    drawer!.classList.toggle('open', open);
++    iconMenu!.classList.toggle('hidden', open);
++    iconClose!.classList.toggle('hidden', !open);
++    document.body.style.overflow = open ? 'hidden' : '';
+   }
+ 
+-  toggleBtn?.addEventListener('click', toggleMenu);
+-  overlay?.addEventListener('click', toggleMenu);
+-
+-  mobileLinks.forEach(link => {
+-    link.addEventListener('click', () => {
+-      isOpen = false;
+-      overlay!.classList.remove('open');
+-      drawer!.classList.remove('open');
+-      iconMenu!.classList.remove('hidden');
+-      iconClose!.classList.add('hidden');
+-      document.body.style.overflow = '';
+-    });
+-  });
++  toggleBtn?.addEventListener('click', () => setMenu(!isOpen));
++  overlay?.addEventListener('click', () => setMenu(false));
++  mobileLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+ 
+   // Scroll-spy: highlight the nav link for the section currently in view
+   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-section]'));
+@@ -129,7 +103,7 @@ const navLinks = [
+ 
+     function updateActive() {
+       const triggerY = window.scrollY + window.innerHeight * 0.35;
+-      let activeId = sectionEntries[0].el.id;
++      let activeId: string | null = null;
+ 
+       sectionEntries.forEach(({ el }) => {
+         if (el.offsetTop <= triggerY) activeId = el.id;
+@@ -137,10 +111,9 @@ const navLinks = [
+ 
+       navLinks.forEach(link => {
+         const isActive = link.dataset.section === activeId;
+-        link.classList.toggle('text-primary', isActive);
+-        link.classList.toggle('font-semibold', isActive);
+-        link.classList.toggle('text-dark-surface/60', !isActive);
+-        link.classList.toggle('font-medium', !isActive);
++        link.classList.toggle('text-ink', isActive);
++        link.classList.toggle('font-medium', isActive);
++        link.classList.toggle('text-ink-2', !isActive);
+       });
+     }
+ 
+diff --git a/www/dcxstudios/src/components/SectionHead.astro b/www/dcxstudios/src/components/SectionHead.astro
+new file mode 100644
+index 0000000..db4c948
+--- /dev/null
++++ b/www/dcxstudios/src/components/SectionHead.astro
+@@ -0,0 +1,18 @@
++---
++/**
++ * Two-column section header: small mono label on the left, serif heading on the right.
++ * Collapses to a single column on small screens.
++ */
++interface Props {
++  label: string;
++  title: string;
++  class?: string;
++}
++
++const { label, title, class: extra = '' } = Astro.props;
++---
++
++<div class={`grid lg:grid-cols-[220px_1fr] gap-3 lg:gap-8 mb-10 lg:mb-12 ${extra}`}>
++  <p class="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink-2 lg:pt-3 m-0">{label}</p>
++  <h2 class="font-serif font-medium text-3xl lg:text-[42px] leading-[1.12] tracking-[-0.015em] m-0">{title}</h2>
++</div>
+diff --git a/www/dcxstudios/src/components/home/About.astro b/www/dcxstudios/src/components/home/About.astro
+index 44e2fdd..92c1bd1 100644
+--- a/www/dcxstudios/src/components/home/About.astro
++++ b/www/dcxstudios/src/components/home/About.astro
+@@ -1,42 +1,39 @@
+ ---
+-import Icon from '../Icon.astro';
+-
+-const values = [
+-  { icon: 'light-bulb', title: 'Innovation', description: 'We constantly push the boundaries of game design, exploring new mechanics and creative solutions.' },
+-  { icon: 'heart', title: 'Passion', description: 'Every game we create is a labor of love, built by people who genuinely care about the craft.' },
+-  { icon: 'users', title: 'Community', description: 'Our players are at the heart of everything we do. We listen, learn, and grow together.' },
+-  { icon: 'sparkles', title: 'Quality', description: 'We never compromise on quality. Every detail matters, from gameplay to visuals to sound.' },
+-] as const;
++import SectionHead from '../SectionHead.astro';
++import { founder } from '../../data/founder';
+ ---
+ 
+-<section id="about" class="py-20 lg:py-32 bg-dark-surface relative overflow-hidden text-white">
+-  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+-  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/8 rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
++<section id="about" class="py-16 lg:py-20 border-b border-rule">
++  <div class="container mx-auto px-5 lg:px-6">
++    <SectionHead label="About" title="Who's behind it" />
+ 
+-  <div class="container mx-auto px-6 relative z-10">
+-    <div class="text-center max-w-3xl mx-auto mb-16">
+-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 mb-6">
+-        <Icon name="information-circle" class="w-4 h-4 text-white/60" />
+-        <span class="text-sm font-medium text-white/60">About Us</span>
+-      </div>
++    <div class="grid lg:grid-cols-[1fr_320px] gap-10 lg:gap-14 items-start">
++      <div>
++        <div class="prose">
++          {founder.bio.map(p => <p>{p}</p>)}
++        </div>
+ 
+-      <h2 class="text-4xl lg:text-5xl font-black tracking-tight text-white mb-6">Crafting Games That Matter</h2>
+-      <p class="text-lg text-white/70 leading-relaxed">
+-        DCX Studios was born from a simple idea: games should be more than just entertainment—they should be experiences that stay with you. Founded in 2022, we're a passionate indie studio dedicated to creating unique, engaging experiences that bring joy to players worldwide.
+-      </p>
+-    </div>
++        <ul class="list-none p-0 mt-7 m-0 text-[15px]">
++          {founder.cv.map(entry => (
++            <li class="grid sm:grid-cols-[110px_1fr] gap-0.5 sm:gap-3 py-2 border-t border-rule last:border-b">
++              <span class="font-mono text-[13px] text-ink-2 pt-0.5">{entry.period}</span>
++              <span>{entry.text}</span>
++            </li>
++          ))}
++        </ul>
++      </div>
+ 
+-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+-      {values.map(value => (
+-        <div class="group p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1">
+-          <div class="w-16 h-16 rounded-2xl bg-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary transition-all duration-300">
+-            <Icon name={value.icon} class="w-8 h-8 text-primary group-hover:text-dark-surface transition-colors duration-300" />
+-          </div>
+-          <h3 class="text-xl font-bold text-white mb-3">{value.title}</h3>
+-          <p class="text-white/60 leading-relaxed">{value.description}</p>
+-        </div>
+-      ))}
++      <figure class="m-0 w-[240px] lg:w-full">
++        <img
++          src={founder.photo}
++          alt={founder.name}
++          width="1200"
++          height="1599"
++          loading="lazy"
++          class="w-full h-auto rounded-[10px] saturate-[.85]"
++        />
++        <figcaption class="text-[13px] text-ink-2 mt-2.5">{founder.photoCaption}</figcaption>
++      </figure>
+     </div>
+-
+   </div>
+ </section>
+diff --git a/www/dcxstudios/src/components/home/CommunityCta.astro b/www/dcxstudios/src/components/home/CommunityCta.astro
+deleted file mode 100644
+index 9986c10..0000000
+--- a/www/dcxstudios/src/components/home/CommunityCta.astro
++++ /dev/null
+@@ -1,93 +0,0 @@
+----
+-import Icon from '../Icon.astro';
+----
+-
+-<section class="py-24 lg:py-32 bg-dark-surface relative overflow-hidden text-white">
+-  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+-  <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[120px] -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+-
+-  <div class="container mx-auto px-6 relative z-10">
+-    <div class="rounded-3xl bg-white/5 border border-white/10 p-8 lg:p-16 backdrop-blur-sm shadow-2xl overflow-hidden relative">
+-      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-50"></div>
+-
+-      <div class="grid lg:grid-cols-2 gap-12 items-center">
+-        <div>
+-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 w-fit mb-6">
+-            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+-            <span class="text-xs font-bold text-primary uppercase tracking-wider">Join the Community</span>
+-          </div>
+-
+-          <h2 class="text-4xl lg:text-5xl font-black mb-6 tracking-tight">
+-            Be Part of the <span class="text-primary">Journey</span>
+-          </h2>
+-
+-          <p class="text-lg text-white/70 mb-8 leading-relaxed max-w-md">
+-            We are building the next generation of puzzle games. Follow us on social media for behind-the-scenes, updates, and upcoming titles.
+-          </p>
+-
+-          <div class="flex flex-col sm:flex-row gap-4">
+-            <a
+-              href="https://discord.gg/vsWZqhUHA8"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="inline-flex items-center justify-center gap-2 bg-primary text-dark-surface px-8 py-4 rounded-full font-bold text-base hover:scale-105 transition-transform duration-200"
+-            >
+-              <Icon name="discord" class="w-5 h-5" />
+-              Join Discord
+-            </a>
+-            <a
+-              href="https://www.linkedin.com/company/dcx-studios/"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="inline-flex items-center justify-center gap-2 border border-white text-white px-8 py-4 rounded-full font-bold text-base hover:bg-white/10 transition-all duration-200"
+-            >
+-              <Icon name="linkedin" class="w-5 h-5" />
+-              Follow on LinkedIn
+-            </a>
+-          </div>
+-        </div>
+-
+-        <div class="relative lg:h-full min-h-[300px] flex items-center justify-center">
+-          <div class="flex flex-col items-center gap-6 text-center">
+-            <div class="w-24 h-24 bg-[#5865F2]/20 rounded-3xl flex items-center justify-center border border-[#5865F2]/30 shadow-2xl shadow-[#5865F2]/10">
+-              <Icon name="discord" class="w-12 h-12 text-[#5865F2]" />
+-            </div>
+-            <div>
+-              <div id="cta-member-count" class="text-5xl font-black text-white">—</div>
+-              <p class="text-white/50 text-sm mt-1 uppercase tracking-wider font-medium">Members & Growing</p>
+-            </div>
+-            <div class="flex items-center gap-8">
+-              <div>
+-                <div id="cta-online-count" class="text-2xl font-bold text-primary">—</div>
+-                <p class="text-white/40 text-xs mt-0.5">Online Now</p>
+-              </div>
+-              <div class="w-px h-10 bg-white/10"></div>
+-              <div>
+-                <div class="text-2xl font-bold text-primary">Free</div>
+-                <p class="text-white/40 text-xs mt-0.5">To Join</p>
+-              </div>
+-            </div>
+-          </div>
+-        </div>
+-      </div>
+-    </div>
+-  </div>
+-</section>
+-
+-<script>
+-  fetch('https://discord.com/api/invites/vsWZqhUHA8?with_counts=true')
+-    .then(function (r) { return r.json(); })
+-    .then(function (data) {
+-      var memberEl = document.getElementById('cta-member-count');
+-      var onlineEl = document.getElementById('cta-online-count');
+-      if (memberEl && data.approximate_member_count) {
+-        var total = data.approximate_member_count;
+-        memberEl.textContent = total >= 1000 ? (total / 1000).toFixed(1) + 'k' : String(total);
+-      }
+-      if (onlineEl && data.approximate_presence_count) {
+-        var online = data.approximate_presence_count;
+-        onlineEl.textContent = online >= 1000 ? (online / 1000).toFixed(1) + 'k' : String(online);
+-      }
+-    })
+-    .catch(function () {});
+-</script>
+diff --git a/www/dcxstudios/src/components/home/Contact.astro b/www/dcxstudios/src/components/home/Contact.astro
+index e271546..e09c208 100644
+--- a/www/dcxstudios/src/components/home/Contact.astro
++++ b/www/dcxstudios/src/components/home/Contact.astro
+@@ -1,54 +1,57 @@
+ ---
+-import Icon from '../Icon.astro';
++import SectionHead from '../SectionHead.astro';
++import { contactMethods } from '../../data/site';
+ 
+-const methods = [
+-  { icon: 'envelope', label: 'Email', value: 'dcxstudios@gmail.com', href: 'mailto:dcxstudios@gmail.com' },
+-  { icon: 'discord', label: 'Discord', value: 'discord.gg/vsWZqhUHA8', href: 'https://discord.gg/vsWZqhUHA8' },
+-  { icon: 'linkedin', label: 'LinkedIn', value: 'dcx-studios', href: 'https://www.linkedin.com/company/dcx-studios/' },
+-] as const;
++interface Props {
++  sectionId?: string;
++  /** render the section without the top SectionHead (used on /contact where the page has its own h1) */
++  compact?: boolean;
++}
++
++const { sectionId = 'contact', compact = false } = Astro.props;
+ ---
+ 
+-<section id="contact" class="py-20 lg:py-32 bg-background-light">
+-  <div class="container mx-auto px-6">
+-    <div class="text-center max-w-2xl mx-auto mb-16">
+-      <h2 class="text-4xl lg:text-5xl font-black tracking-tight text-dark-surface mb-4">Let's Talk</h2>
+-      <p class="text-lg text-dark-surface/60">
+-        Have a question, feedback, or just want to say hi? We'd love to hear from you.
+-      </p>
+-    </div>
++<section id={sectionId} class="py-16 lg:py-20">
++  <div class="container mx-auto px-5 lg:px-6">
++    {!compact && <SectionHead label="Contact" title="Say hi" />}
+ 
+-    <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+-      {methods.map(method => (
+-        <a
+-          href={method.href}
+-          target="_blank"
+-          rel="noopener noreferrer"
+-          class="group p-6 rounded-2xl bg-white border border-gray-200 hover:border-primary transition-all duration-300 hover:shadow-lg hover:-translate-y-1 text-center"
+-        >
+-          <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 mx-auto group-hover:scale-110 transition-transform duration-300">
+-            <Icon name={method.icon} class="w-6 h-6 text-primary" />
+-          </div>
+-          <h3 class="text-sm font-bold text-dark-surface mb-1">{method.label}</h3>
+-          <p class="text-dark-surface/60 text-sm">{method.value}</p>
+-          {method.label === 'Discord' && (
+-            <p id="discord-member-count" class="text-xs text-dark-surface/40 mt-1"></p>
+-          )}
+-        </a>
+-      ))}
++    <div class="grid lg:grid-cols-[220px_1fr] gap-3 lg:gap-8">
++      <div></div>
++      <div>
++        <p class="prose mb-6">
++          Bug reports, feedback, business, or you just want to argue about word games. Email is fine. The Discord is where players hang out and where I post builds first.
++        </p>
++        <ul class="list-none p-0 m-0 text-lg">
++          {contactMethods.map(method => (
++            <li class="grid sm:grid-cols-[110px_1fr] gap-0.5 sm:gap-4 py-3.5 border-t border-rule last:border-b">
++              <span class="text-[15px] text-ink-2 pt-[3px]">{method.label}</span>
++              <a
++                href={method.href}
++                class="text-red hover:underline underline-offset-4 break-all"
++                {...method.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' }}
++              >
++                {method.value}
++                {method.label === 'Discord' && <span id="discord-member-count" class="block text-sm text-ink-2 mt-0.5"></span>}
++              </a>
++            </li>
++          ))}
++        </ul>
++      </div>
+     </div>
+   </div>
+ </section>
+ 
+ <script>
+-  fetch('https://discord.com/api/invites/vsWZqhUHA8?with_counts=true')
+-    .then(function (r) { return r.json(); })
+-    .then(function (data) {
+-      var el = document.getElementById('discord-member-count');
++  import { site } from '../../data/site';
++
++  fetch(`https://discord.com/api/invites/${site.discordInvite}?with_counts=true`)
++    .then(r => r.json())
++    .then(data => {
++      const el = document.getElementById('discord-member-count');
+       if (el && data.approximate_member_count) {
+-        var online = data.approximate_presence_count;
+-        var total = data.approximate_member_count;
+-        el.textContent = total.toLocaleString() + ' members' + (online ? ' · ' + online + ' online' : '');
++        const online = data.approximate_presence_count;
++        el.textContent = data.approximate_member_count.toLocaleString() + ' members' + (online ? ' · ' + online + ' online' : '');
+       }
+     })
+-    .catch(function () {});
++    .catch(() => {});
+ </script>
+diff --git a/www/dcxstudios/src/components/home/FeaturedGame.astro b/www/dcxstudios/src/components/home/FeaturedGame.astro
+new file mode 100644
+index 0000000..8060e0c
+--- /dev/null
++++ b/www/dcxstudios/src/components/home/FeaturedGame.astro
+@@ -0,0 +1,57 @@
++---
++import type { CollectionEntry } from 'astro:content';
++import SectionHead from '../SectionHead.astro';
++import Button from '../Button.astro';
++
++interface Props {
++  game: CollectionEntry<'games'>;
++  /** screenshot paths shown next to the text; videos are not used here */
++  screenshots: { path: string; alt: string }[];
++  sectionId?: string;
++}
++
++const { game, screenshots, sectionId = game.id } = Astro.props;
++const { title, pitch, specs, appStoreUrl, googlePlayUrl } = game.data;
++---
++
++<section id={sectionId} class="py-16 lg:py-20 border-b border-rule">
++  <div class="container mx-auto px-5 lg:px-6">
++    <SectionHead label="Now playing" title={pitch.headline} />
++
++    <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
++      <div>
++        <div class="prose">
++          {pitch.paragraphs.map(p => <p>{p}</p>)}
++        </div>
++
++        <dl class="mt-5 m-0">
++          {specs.map(spec => (
++            <div class="grid sm:grid-cols-[160px_1fr] gap-0.5 sm:gap-4 py-3 border-t border-rule last:border-b text-base">
++              <dt class="font-semibold">{spec.label}</dt>
++              <dd class="m-0 text-ink-2">{spec.value}</dd>
++            </div>
++          ))}
++        </dl>
++
++        <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mt-6">
++          {appStoreUrl && <Button href={appStoreUrl} external>App Store</Button>}
++          {googlePlayUrl && <Button href={googlePlayUrl} external>Google Play</Button>}
++          <Button href={`/games/${game.id}`} variant="text">Game page →</Button>
++        </div>
++      </div>
++
++      <div class="grid grid-cols-3 gap-3">
++        {screenshots.map(shot => (
++          <img
++            src={shot.path}
++            alt={shot.alt}
++            width="810"
++            height="1440"
++            loading="lazy"
++            class="w-full h-auto rounded-[10px] border border-rule"
++          />
++        ))}
++      </div>
++    </div>
++  </div>
++</section>
+diff --git a/www/dcxstudios/src/components/home/Hero.astro b/www/dcxstudios/src/components/home/Hero.astro
+index 842e6c2..02ceebf 100644
+--- a/www/dcxstudios/src/components/home/Hero.astro
++++ b/www/dcxstudios/src/components/home/Hero.astro
+@@ -1,106 +1,67 @@
+ ---
+----
+-
+-<!-- Outer wrapper fills exactly the remaining viewport after the sticky header -->
+-<div class="flex flex-col" style="height: calc(100svh - var(--header-height))">
+-
+-  <!-- Hero (dark) — takes all space not used by the stats bar -->
+-  <section class="relative bg-dark-surface text-white overflow-hidden rounded-b-[3rem] flex-1 min-h-0 flex items-center py-6 lg:py-8">
+-    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/20 rounded-full blur-[100px]"></div>
+-    <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 rounded-full blur-[100px]"></div>
+-
+-    <div class="container mx-auto px-6 relative z-10">
+-      <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+-
+-        <!-- Text content -->
+-        <div class="flex flex-col gap-4 lg:gap-5 text-center lg:text-left">
+-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 w-fit mx-auto lg:mx-0 backdrop-blur-sm">
+-            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+-            <span id="hero-version-badge" class="text-xs font-medium text-white/90 uppercase tracking-wider">New Release v1.0</span>
+-          </div>
+-
+-          <h1 class="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black leading-none tracking-tight">
+-            Unleash your <br>
+-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/40">inner genius.</span>
+-          </h1>
+-
+-          <p class="text-base lg:text-lg text-white/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+-            Crossle isn't just a puzzle game. It's a daily ritual for your brain. Dive into infinite procedural levels and compete globally.
+-          </p>
++import Button from '../Button.astro';
++import { site, studioFacts } from '../../data/site';
+ 
+-          <div class="flex flex-wrap justify-center lg:justify-start gap-3">
+-            <a
+-              href="https://apps.apple.com/tr/app/crossle/id6751605835"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="bg-primary text-dark-surface px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity duration-200"
+-            >
+-              App Store
+-            </a>
+-            <a
+-              href="https://play.google.com/store/apps/details?id=com.dcxstudios.dcm"
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="border border-white/40 text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-white/10 transition-colors duration-200"
+-            >
+-              Google Play
+-            </a>
+-          </div>
+-        </div>
++interface Props {
++  /** iTunes app id, used to fetch the live App Store rating into the fact strip */
++  appStoreId?: string;
++}
+ 
+-        <!-- Phone mockup — desktop only -->
+-        <div class="hidden lg:flex items-center justify-center">
+-          <img
+-            src="/images/hero-mockup.png"
+-            alt="Crossle mobile word puzzle game screenshot"
+-            width="448"
+-            height="896"
+-            loading="eager"
+-            class="w-auto rounded-3xl shadow-2xl rotate-5 hover:rotate-0 transition-transform duration-500"
+-            style="max-height: min(62svh, 468px); max-width: 312px"
+-          />
+-        </div>
++const { appStoreId } = Astro.props;
++---
+ 
++<section class="border-b border-rule">
++  <div class="container mx-auto px-5 lg:px-6 pt-12 pb-10 lg:pt-[72px] lg:pb-14 grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-14 items-center">
++    <div>
++      <p class="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-red mb-5">
++        {site.name} · independent, since {site.foundedYear}
++      </p>
++      <h1 class="font-serif font-medium text-[38px] sm:text-5xl lg:text-[64px] leading-[1.05] tracking-[-0.02em] mb-6">
++        A one-person studio making multiplayer word games.
++      </h1>
++      <p class="text-lg lg:text-xl leading-normal text-ink-2 max-w-[32em] mb-8">
++        {site.name} is run by Fatih Kavum, a game engineer who left a large mobile studio to build his own. The first game is Crossle, a live word duel for iOS and Android.
++      </p>
++      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
++        <Button href="#crossle" variant="primary">See Crossle</Button>
++        <Button href="#about" variant="text">Who's behind it</Button>
+       </div>
+     </div>
+-  </section>
+ 
+-  <!-- Stats bar — fixed height, no overflow -->
+-  <section class="bg-background-light w-full border-b border-gray-200 shrink-0">
+-    <div class="container mx-auto flex justify-center py-4 lg:py-5">
+-      <div class="flex flex-col gap-1 items-center pr-6">
+-        <div id="hero-rating" class="text-2xl lg:text-3xl text-dark-surface font-semibold">4.8/5</div>
+-        <p class="text-xs lg:text-sm text-dark-surface">App Store Rating</p>
+-      </div>
+-      <div class="flex flex-col gap-1 items-center pl-6">
+-        <div id="hero-downloads" class="text-2xl lg:text-3xl text-dark-surface font-semibold">Growing</div>
+-        <p class="text-xs lg:text-sm text-dark-surface">Downloads</p>
+-      </div>
+-    </div>
+-  </section>
++    <img
++      src="/images/hero-mockup.png"
++      alt="Crossle home screen"
++      width="413"
++      height="844"
++      loading="eager"
++      class="justify-self-center w-[220px] lg:w-[300px] h-auto rounded-[28px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.45)]"
++    />
++  </div>
++</section>
+ 
++<!-- Fact strip -->
++<div class="border-b border-rule">
++  <div class="container mx-auto px-5 lg:px-6 grid grid-cols-2 lg:grid-cols-4">
++    {studioFacts.map((fact, i) => (
++      <div class={`py-5 ${i % 2 === 1 ? 'border-l border-rule pl-5' : ''} ${i >= 2 ? 'lg:border-l lg:pl-5' : ''}`}>
++        <strong id={fact.id} class="block font-serif font-medium text-2xl lg:text-[26px] leading-tight">{fact.value}</strong>
++        <span class="text-[13px] text-ink-2">{fact.label}</span>
++      </div>
++    ))}
++  </div>
+ </div>
+ 
+-<script>
+-  fetch('https://itunes.apple.com/lookup?id=6751605835&country=us')
+-    .then(function (r) { return r.json(); })
+-    .then(function (data) {
+-      if (data.results && data.results[0]) {
+-        var app = data.results[0];
+-        var ratingEl = document.getElementById('hero-rating');
+-        var downloadsEl = document.getElementById('hero-downloads');
+-        var versionEl = document.getElementById('hero-version-badge');
+-        if (ratingEl && app.averageUserRating) {
+-          ratingEl.textContent = Number(app.averageUserRating).toFixed(1) + '/5';
+-        }
+-        if (downloadsEl && app.userRatingCount) {
+-          var count = app.userRatingCount;
+-          downloadsEl.textContent = count >= 1000 ? Math.floor(count / 1000) + 'k+' : count + '+';
+-        }
+-        if (versionEl && app.version) {
+-          versionEl.textContent = 'New Release v' + app.version;
++{appStoreId && (
++  <script define:vars={{ appStoreId }}>
++    fetch('https://itunes.apple.com/lookup?id=' + appStoreId + '&country=us')
++      .then(function (r) { return r.json(); })
++      .then(function (data) {
++        var app = data.results && data.results[0];
++        var ratingEl = document.getElementById('fact-rating');
++        if (app && ratingEl && app.averageUserRating) {
++          ratingEl.textContent = Number(app.averageUserRating).toFixed(1);
+         }
+-      }
+-    })
+-    .catch(function () {});
+-</script>
++      })
++      .catch(function () {});
++  </script>
++)}
+diff --git a/www/dcxstudios/src/components/home/OurGames.astro b/www/dcxstudios/src/components/home/OurGames.astro
+deleted file mode 100644
+index aed6822..0000000
+--- a/www/dcxstudios/src/components/home/OurGames.astro
++++ /dev/null
+@@ -1,36 +0,0 @@
+----
+-import { getCollection } from 'astro:content';
+-import GameCard from '../GameCard.astro';
+-
+-const games = await getCollection('games');
+-games.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+----
+-
+-<section id="our-games" class="py-20 lg:py-32 bg-white">
+-  <div class="container mx-auto px-6">
+-    <div class="text-center max-w-2xl mx-auto mb-16">
+-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-surface/5 border border-dark-surface/10 mb-6">
+-        <span class="text-sm font-medium text-dark-surface/60">Our Games</span>
+-      </div>
+-      <h2 class="text-4xl lg:text-5xl font-black tracking-tight text-dark-surface mb-4">Games We've Created</h2>
+-      <p class="text-lg text-dark-surface/60">Each game is crafted with passion, innovation, and a commitment to delivering unforgettable experiences.</p>
+-    </div>
+-
+-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+-      {games.map(game => <GameCard game={game} />)}
+-
+-      <!-- Coming soon placeholder -->
+-      <div class="rounded-3xl border-2 border-dashed border-dark-surface/15 bg-dark-surface/3 flex flex-col items-center justify-center text-center p-8 gap-4 min-h-[220px]">
+-        <div class="w-14 h-14 rounded-2xl bg-dark-surface/8 flex items-center justify-center">
+-          <svg class="w-7 h-7 text-dark-surface/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+-          </svg>
+-        </div>
+-        <div>
+-          <p class="font-bold text-dark-surface/40 text-base">Coming Soon</p>
+-          <p class="text-dark-surface/30 text-sm mt-1">New game in development</p>
+-        </div>
+-      </div>
+-    </div>
+-  </div>
+-</section>
+diff --git a/www/dcxstudios/src/content.config.ts b/www/dcxstudios/src/content.config.ts
+index a60ec10..8a6da98 100644
+--- a/www/dcxstudios/src/content.config.ts
++++ b/www/dcxstudios/src/content.config.ts
+@@ -9,8 +9,18 @@ const games = defineCollection({
+     icon: z.string().optional(),
+     cardImage: z.string().optional(),
+     shortDescription: z.string(),
++    /** Home page block: one serif headline + a couple of plain paragraphs */
++    pitch: z.object({
++      headline: z.string(),
++      paragraphs: z.array(z.string()),
++    }),
++    /** Home page definition list (label → value) */
++    specs: z.array(z.object({ label: z.string(), value: z.string() })),
++    /** Game page feature bullets */
+     features: z.array(z.string()),
+     appStoreUrl: z.string().optional(),
++    /** numeric iTunes id, used for the live rating lookup */
++    appStoreId: z.string().optional(),
+     googlePlayUrl: z.string().optional(),
+     hasGame: z.boolean().default(false),
+     order: z.number().default(0),
+diff --git a/www/dcxstudios/src/content/games/crossle.md b/www/dcxstudios/src/content/games/crossle.md
+index 2e26495..2450757 100644
+--- a/www/dcxstudios/src/content/games/crossle.md
++++ b/www/dcxstudios/src/content/games/crossle.md
+@@ -1,36 +1,46 @@
+ ---
+ title: "Crossle"
+-subtitle: "Online Word Duel"
++subtitle: "Online word duel"
+ cardImage: "/images/hero-mockup.png"
+-shortDescription: "Challenge real players to crossword-style word duels in real time. Outsmart your opponent, deploy power-ups, and climb the global leaderboards."
++shortDescription: "A live crossword duel. Get matched with a real opponent, build words on a shared board, block each other, and spend a few power-ups when it counts. Free on iOS and Android."
++pitch:
++  headline: "Crossle: two players, one crossword board, a few minutes."
++  paragraphs:
++    - "You get matched with a real opponent. Both of you build words on the same board, block each other's lanes, and spend a handful of power-ups at the right moment. A match takes a few minutes, so it fits a bus ride."
++    - "There's a ranked ladder if you want to climb one, and a casual queue if you don't."
++specs:
++  - { label: "Opponents", value: "Live players, matched in seconds" }
++  - { label: "Board", value: "Shared crossword grid, same tiles for both sides" }
++  - { label: "Power-ups", value: "Block, swap, or score big, a few per match" }
++  - { label: "Ranking", value: "Global leaderboard, seasonal ladder" }
++  - { label: "Platforms", value: "iOS and Android, free to play" }
+ features:
+-  - "Real-time PvP — duel live opponents anywhere in the world"
+-  - "Crossword-style battles — build words across a shared board"
+-  - "Power-ups & boosters — turn the tide with strategic abilities"
+-  - "Global leaderboards — prove you're the best word duelist"
+-  - "Progression system — unlock rewards as you rank up"
+-  - "Cross-platform — available on iOS & Android"
++  - "Live opponents, matched in seconds, anywhere in the world"
++  - "One shared crossword board, same tiles for both sides"
++  - "A few power-ups per match: block a lane, swap tiles, double a word"
++  - "Global leaderboard with seasons"
++  - "Progression and unlocks as you rank up"
++  - "iOS and Android, free to play"
+ appStoreUrl: "https://apps.apple.com/tr/app/crossle/id6751605835"
++appStoreId: "6751605835"
+ googlePlayUrl: "https://play.google.com/store/apps/details?id=com.dcxstudios.dcm"
+ hasGame: true
+ order: 0
+ ---
+ 
+-Crossle is an online real-time PvP word game — not a solo puzzle. Challenge a live opponent, build words across a shared crossword board, and outmaneuver them with strategy and vocabulary.
++Crossle is a real-time word duel. You're matched with a live opponent and both of you build words on the same crossword board. Where you place a word matters as much as what it is, because every tile you take is one your opponent can't.
+ 
+-## About Crossle
++## How a match goes
+ 
+-DCX Studios' flagship game, Crossle is a competitive multiplayer word game built around real-time crossword duels. Two players share a board and race to place words, block each other, and deploy power-ups to swing momentum. Every match is different because your opponent is human.
++1. **Match.** You're paired with a live player in a few seconds.
++2. **Build.** Both of you place words on the shared grid, competing for the same tiles.
++3. **Spend power-ups.** You get a few per match. Block a lane, swap tiles, or double a word at the right moment.
++4. **Win.** Outscore your opponent before the timer runs out.
+ 
+-Whether you're a casual player looking for a quick match or a competitive gamer grinding leaderboard ranks, Crossle delivers a fresh challenge every time.
++## Why it holds up
+ 
+-## How to Play
++The opponent is a person, so no two matches play the same. The crossword format adds spatial strategy on top of vocabulary, so a win feels earned rather than lucky. Ranked matchmaking keeps games close at every level, and the casual queue is there when you don't feel like climbing.
+ 
+-1. **Match with an opponent** — get paired with a live player instantly
+-2. **Build words on the shared board** — crossword-style, competing for the same tiles
+-3. **Deploy power-ups** — use boosters to block, swap, or score big at the right moment
+-4. **Win the duel** — outscore your opponent before time runs out
++## Built in-house
+ 
+-## Why Players Love Crossle
+-
+-Real opponents make every match unpredictable. The crossword format adds spatial strategy on top of vocabulary, so wins feel earned. A fast ranking system keeps matches competitive at every skill level.
++Unity client, .NET game server, ASP.NET API, MySQL and Redis, all run by one developer. Bug reports go straight to the person who wrote the code.
+diff --git a/www/dcxstudios/src/data/founder.ts b/www/dcxstudios/src/data/founder.ts
+new file mode 100644
+index 0000000..a670b8f
+--- /dev/null
++++ b/www/dcxstudios/src/data/founder.ts
+@@ -0,0 +1,22 @@
++export interface CvEntry {
++  period: string;
++  text: string;
++}
++
++export const founder = {
++  name: 'Fatih Kavum',
++  firstName: 'Fatih',
++  role: 'Founder',
++  photo: '/images/developer.jpeg',
++  photoCaption: 'Fatih, on a trip.',
++  bio: [
++    "I'm Fatih. I spent seven years as an engineer at mobile game studios, most recently at Zynga, where I worked on backend systems for games with tens of millions of installs.",
++    "In 2022 I started DCX Studios to make the kind of game I'd actually want to play on a train: short, competitive, against real people. Crossle is the first one. I do the game design, the Unity client, the .NET servers, and the deployment. If something breaks at 3am, I'm the one fixing it.",
++    "I'm not trying to build the next big studio. I'd rather ship one game I'm proud of, keep it running well, and then make the next one.",
++  ],
++  cv: [
++    { period: '2022 – now', text: 'DCX Studios, owner. Crossle: Unity client, .NET game server, ASP.NET API, MySQL/Redis, Docker.' },
++    { period: '2022 – 2025', text: 'Zynga, senior software engineer. Backend systems for titles with 50M+ installs.' },
++    { period: '2018 – 2022', text: 'Sir Studios, Playable Factory, Map Business Network. Live ops, HTML5 engine work, ERP integrations.' },
++  ] as CvEntry[],
++} as const;
+diff --git a/www/dcxstudios/src/data/galleries/crossle.json b/www/dcxstudios/src/data/galleries/crossle.json
+index 9a2c599..bec8163 100644
+--- a/www/dcxstudios/src/data/galleries/crossle.json
++++ b/www/dcxstudios/src/data/galleries/crossle.json
+@@ -3,8 +3,8 @@
+     "id": "trailer",
+     "path": "/videos/tobegif.mp4",
+     "type": "video",
+-    "header": "Official Gameplay Trailer",
+-    "description": "Watch Crossle in action — spin the letter wheel and race to form words in this fast-paced daily puzzle game.",
++    "header": "Gameplay trailer",
++    "description": "A short look at Crossle in motion.",
+     "alttext": "Crossle gameplay trailer video",
+     "thumbnailSeconds": 2,
+     "poster": "/images/crossle-1.webp",
+@@ -14,9 +14,9 @@
+     "id": "shot-1",
+     "path": "/images/crossle-1.webp",
+     "type": "image",
+-    "header": "Gameplay",
+-    "description": "The letter wheel at the heart of Crossle — spin, connect, and solve puzzles before the timer runs out.",
+-    "alttext": "Crossle letter wheel gameplay screenshot",
++    "header": "Ranking",
++    "description": "The global leaderboard. Trophies come from ranked wins; the top three get the podium.",
++    "alttext": "Crossle ranking screen with the top players",
+     "thumbnailSeconds": 0,
+     "tag": "Screenshot"
+   },
+@@ -24,9 +24,9 @@
+     "id": "shot-2",
+     "path": "/images/crossle-2.webp",
+     "type": "image",
+-    "header": "Daily Challenge",
+-    "description": "A clean daily dashboard showing your active streak, today's challenge, and quick access to every game mode.",
+-    "alttext": "Crossle daily challenge screen",
++    "header": "Home",
++    "description": "The home screen. Online Play drops you into matchmaking; the shop and daily rewards are a tap away.",
++    "alttext": "Crossle home screen with the Online Play button",
+     "thumbnailSeconds": 0,
+     "tag": "Screenshot"
+   },
+@@ -34,9 +34,9 @@
+     "id": "shot-3",
+     "path": "/images/crossle-3.webp",
+     "type": "image",
+-    "header": "Global Leaderboard",
+-    "description": "Compete with players worldwide. Your score, streak, and ranking are updated in real time so the race never stops.",
+-    "alttext": "Crossle global leaderboard screen",
++    "header": "A live match",
++    "description": "Mid-duel. Both players' words on the same board, scores at the top, the letter wheel at the bottom.",
++    "alttext": "Crossle match in progress on the shared crossword board",
+     "thumbnailSeconds": 0,
+     "tag": "Screenshot"
+   }
+diff --git a/www/dcxstudios/src/data/site.ts b/www/dcxstudios/src/data/site.ts
+new file mode 100644
+index 0000000..2bc9618
+--- /dev/null
++++ b/www/dcxstudios/src/data/site.ts
+@@ -0,0 +1,57 @@
++export const site = {
++  name: 'DCX Studios',
++  url: 'https://dcxstudios.org',
++  description: 'DCX Studios is a one-person independent game studio founded in 2022. Its first game, Crossle, is a live crossword duel for iOS and Android.',
++  foundedYear: 2022,
++  email: 'dcxstudios@gmail.com',
++  discordInvite: 'vsWZqhUHA8',
++  discordUrl: 'https://discord.gg/vsWZqhUHA8',
++  linkedinUrl: 'https://www.linkedin.com/company/dcx-studios/',
++  twitterHandle: '@dcxstudios',
++} as const;
++
++export interface NavLink {
++  href: string;
++  label: string;
++  /** id of the section the link scrolls to, used by the header scroll-spy */
++  section?: string;
++}
++
++export const navLinks: NavLink[] = [
++  { href: '/#crossle', label: 'Crossle', section: 'crossle' },
++  { href: '/#about', label: 'About', section: 'about' },
++  { href: '/#contact', label: 'Contact', section: 'contact' },
++];
++
++export const legalLinks: NavLink[] = [
++  { href: '/privacy-policy', label: 'Privacy' },
++  { href: '/terms', label: 'Terms' },
++  { href: '/cookie-policy', label: 'Cookies' },
++];
++
++export interface ContactMethod {
++  label: string;
++  value: string;
++  href: string;
++}
++
++export const contactMethods: ContactMethod[] = [
++  { label: 'Email', value: site.email, href: `mailto:${site.email}` },
++  { label: 'Discord', value: `discord.gg/${site.discordInvite}`, href: site.discordUrl },
++  { label: 'LinkedIn', value: 'linkedin.com/company/dcx-studios', href: site.linkedinUrl },
++];
++
++export interface Fact {
++  /** element id, so a client script can replace the value with live data */
++  id?: string;
++  value: string;
++  label: string;
++}
++
++/** Hero fact strip. The first value is replaced by the live App Store rating. */
++export const studioFacts: Fact[] = [
++  { id: 'fact-rating', value: '4.8', label: 'App Store rating' },
++  { value: String(site.foundedYear), label: 'Studio founded' },
++  { value: '1 dev', label: 'Design, client, servers, ops' },
++  { value: 'iOS + Android', label: 'Crossle is on both' },
++];
+diff --git a/www/dcxstudios/src/layouts/Layout.astro b/www/dcxstudios/src/layouts/Layout.astro
+index 1a9993f..eed6490 100644
+--- a/www/dcxstudios/src/layouts/Layout.astro
++++ b/www/dcxstudios/src/layouts/Layout.astro
+@@ -3,6 +3,7 @@ import '../styles/global.css';
+ import Header from '../components/Header.astro';
+ import Footer from '../components/Footer.astro';
+ import { getStudioLogo } from '../data/common';
++import { site } from '../data/site';
+ 
+ interface Props {
+   title: string;
+@@ -13,14 +14,14 @@ interface Props {
+ 
+ const {
+   title,
+-  description = 'Independent mobile game studio creating immersive experiences. Play Crossle, our daily word puzzle game on iOS & Android.',
++  description = site.description,
+   ogImage = getStudioLogo(),
+   preloadHero = false,
+ } = Astro.props;
+ 
+ const studioLogo = getStudioLogo();
+ 
+-const canonicalURL = new URL(Astro.url.pathname, 'https://dcxstudios.org');
++const canonicalURL = new URL(Astro.url.pathname, site.url);
+ ---
+ 
+ <!doctype html>
+@@ -35,20 +36,14 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://dcxstudios.org');
+     <meta property="og:url" content={canonicalURL} />
+     <meta property="og:type" content="website" />
+     <meta name="twitter:card" content="summary_large_image" />
+-    <meta name="twitter:site" content="@dcxstudios" />
++    <meta name="twitter:site" content={site.twitterHandle} />
+     <link rel="icon" type="image/png" href={studioLogo} />
+     <link rel="apple-touch-icon" href={studioLogo} />
+     {preloadHero && <link rel="preload" as="image" href="/images/hero-mockup.png" fetchpriority="high" />}
+     <link rel="canonical" href={canonicalURL} />
+-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+-    <link
+-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+-      rel="stylesheet"
+-    />
+     <title>{title}</title>
+   </head>
+-  <body class="bg-background-light font-sans text-dark-surface">
++  <body class="bg-paper font-sans text-ink antialiased">
+     <Header />
+     <main>
+       <slot />
+diff --git a/www/dcxstudios/src/layouts/LegalLayout.astro b/www/dcxstudios/src/layouts/LegalLayout.astro
+new file mode 100644
+index 0000000..83dbd84
+--- /dev/null
++++ b/www/dcxstudios/src/layouts/LegalLayout.astro
+@@ -0,0 +1,23 @@
++---
++import Layout from './Layout.astro';
++
++interface Props {
++  title: string;
++  description: string;
++  lastUpdated: string;
++}
++
++const { title, description, lastUpdated } = Astro.props;
++---
++
++<Layout title={`${title} — DCX Studios`} description={description}>
++  <div class="container mx-auto px-5 lg:px-6 pt-16 pb-24 max-w-3xl">
++    <div class="mb-12 pb-8 border-b border-rule">
++      <h1 class="font-serif font-medium text-4xl md:text-5xl tracking-tight leading-tight mb-3">{title}</h1>
++      <p class="text-ink-2">Last updated: {lastUpdated}</p>
++    </div>
++    <div class="prose">
++      <slot />
++    </div>
++  </div>
++</Layout>
+diff --git a/www/dcxstudios/src/pages/404.astro b/www/dcxstudios/src/pages/404.astro
+index 89397d4..704f864 100644
+--- a/www/dcxstudios/src/pages/404.astro
++++ b/www/dcxstudios/src/pages/404.astro
+@@ -1,24 +1,13 @@
+ ---
+ import Layout from '../layouts/Layout.astro';
++import Button from '../components/Button.astro';
+ ---
+ 
+-<Layout title="404 — Page Not Found" description="The page you're looking for doesn't exist.">
+-  <section class="bg-dark-surface text-white flex items-center justify-center" style="min-height: calc(100svh - var(--header-height))">
+-    <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none"></div>
+-    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+-
+-    <div class="text-center px-6 relative z-10">
+-      <div class="text-[120px] lg:text-[160px] font-black text-primary leading-none mb-4">404</div>
+-      <h1 class="text-3xl lg:text-4xl font-black tracking-tight mb-4">Page Not Found</h1>
+-      <p class="text-white/60 text-lg mb-10 max-w-md mx-auto leading-relaxed">
+-        The page you're looking for doesn't exist or has been moved.
+-      </p>
+-      <a
+-        href="/"
+-        class="inline-block bg-primary text-dark-surface px-8 py-4 rounded-full font-bold text-base hover:opacity-90 transition-opacity"
+-      >
+-        Back to Home
+-      </a>
+-    </div>
++<Layout title="404 — Page Not Found" description="That page doesn't exist.">
++  <section class="container mx-auto px-5 lg:px-6 py-24 lg:py-40 max-w-2xl">
++    <p class="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-red mb-5">404</p>
++    <h1 class="font-serif font-medium text-4xl lg:text-[56px] leading-[1.05] tracking-[-0.02em] mb-6">There's nothing here.</h1>
++    <p class="text-lg text-ink-2 mb-8">The address is wrong, or the page moved. Either way, the front page is one click away.</p>
++    <Button href="/" variant="primary">Back to the front page</Button>
+   </section>
+ </Layout>
+diff --git a/www/dcxstudios/src/pages/contact.astro b/www/dcxstudios/src/pages/contact.astro
+index b8d4c3a..5f63d29 100644
+--- a/www/dcxstudios/src/pages/contact.astro
++++ b/www/dcxstudios/src/pages/contact.astro
+@@ -1,58 +1,17 @@
+ ---
+ import Layout from '../layouts/Layout.astro';
+-import Icon from '../components/Icon.astro';
+-
+-const methods = [
+-  { icon: 'envelope', label: 'Email', value: 'dcxstudios@gmail.com', href: 'mailto:dcxstudios@gmail.com' },
+-  { icon: 'discord', label: 'Discord', value: 'discord.gg/vsWZqhUHA8', href: 'https://discord.gg/vsWZqhUHA8' },
+-  { icon: 'linkedin', label: 'LinkedIn', value: 'dcx-studios', href: 'https://www.linkedin.com/company/dcx-studios/' },
+-] as const;
++import Contact from '../components/home/Contact.astro';
+ ---
+ 
+ <Layout
+-  title="Contact Us — DCX Studios"
+-  description="Get in touch with DCX Studios. Report bugs, share feedback, or propose collaborations."
++  title="Contact — DCX Studios"
++  description="Get in touch with DCX Studios: bug reports, feedback, or business."
+ >
+-  <div class="min-h-screen">
+-    <!-- Hero -->
+-    <section class="relative bg-dark-surface text-white py-20 lg:py-32 overflow-hidden">
+-      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+-
+-      <div class="container mx-auto px-6 relative z-10">
+-        <div class="max-w-4xl mx-auto text-center">
+-          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm mb-6">
+-            <Icon name="chat-bubble-left-right" class="w-4 h-4" />
+-            <span class="text-sm font-medium">Get In Touch</span>
+-          </div>
+-          <h1 class="text-5xl lg:text-7xl font-black leading-tight tracking-tight mb-6">Let's Talk</h1>
+-          <p class="text-xl text-white/80 leading-relaxed max-w-2xl mx-auto">
+-            Have a question, feedback, or just want to say hi? We'd love to hear from you.
+-          </p>
+-        </div>
+-      </div>
+-    </section>
+-
+-    <!-- Contact Methods -->
+-    <section class="py-20 bg-background-light">
+-      <div class="container mx-auto px-6">
+-        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+-          {methods.map(method => (
+-            <a
+-              href={method.href}
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="group p-8 rounded-3xl bg-white border border-gray-200 hover:border-primary transition-all duration-300 hover:shadow-xl hover:-translate-y-1 text-center"
+-            >
+-              <div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition-transform duration-300">
+-                <Icon name={method.icon} class="w-8 h-8 text-primary" />
+-              </div>
+-              <h3 class="text-lg font-bold text-dark-surface mb-2">{method.label}</h3>
+-              <p class="text-dark-surface/70">{method.value}</p>
+-            </a>
+-          ))}
+-        </div>
+-      </div>
+-    </section>
+-  </div>
++  <section class="container mx-auto px-5 lg:px-6 pt-16 lg:pt-20">
++    <div class="grid lg:grid-cols-[220px_1fr] gap-3 lg:gap-8">
++      <p class="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink-2 lg:pt-3 m-0">Contact</p>
++      <h1 class="font-serif font-medium text-4xl lg:text-[42px] leading-[1.12] tracking-[-0.015em] m-0">Say hi</h1>
++    </div>
++  </section>
++  <Contact compact sectionId="contact-page" />
+ </Layout>
+diff --git a/www/dcxstudios/src/pages/cookie-policy.astro b/www/dcxstudios/src/pages/cookie-policy.astro
+index e2e6a41..0275680 100644
+--- a/www/dcxstudios/src/pages/cookie-policy.astro
++++ b/www/dcxstudios/src/pages/cookie-policy.astro
+@@ -1,63 +1,47 @@
+ ---
+-import Layout from '../layouts/Layout.astro';
++import LegalLayout from '../layouts/LegalLayout.astro';
+ 
+ const lastUpdated = 'December 15, 2025';
+ ---
+ 
+-<Layout
+-  title="Cookie Policy — DCX Studios"
+-  description="Cookie Policy for DCX Studios website and applications."
+->
+-  <div class="bg-dark-surface min-h-screen pt-24 pb-20 relative overflow-hidden">
+-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+-
+-    <div class="container mx-auto px-6 relative z-10 max-w-4xl">
+-      <div class="mb-12">
+-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">Cookie Policy</h1>
+-        <p class="text-accent-gray/60 text-lg">Last updated: {lastUpdated}</p>
+-      </div>
+-
+-      <div class="text-accent-gray/80 space-y-8 leading-relaxed text-lg">
+-        <p class="text-xl text-white">
+-          This Cookie Policy explains how DCX Studios uses cookies and similar tracking technologies on our website.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">What Are Cookies</h2>
+-        <p>
+-          Cookies are small text files placed on your device when you visit a website. They help websites remember your preferences and provide a better user experience. Cookies can be "persistent" (remaining on your device until deleted) or "session" cookies (deleted when you close your browser).
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">How We Use Cookies</h2>
+-        <p>
+-          We use cookies for the following purposes:
+-        </p>
+-        <ul class="list-disc pl-6 space-y-2 text-accent-gray/70">
+-          <li><strong class="text-white">Essential cookies:</strong> Required for the website to function properly.</li>
+-          <li><strong class="text-white">Analytics cookies:</strong> Help us understand how visitors interact with our website (e.g., Google Analytics).</li>
+-          <li><strong class="text-white">Preference cookies:</strong> Remember your settings and preferences for a better experience.</li>
+-        </ul>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Third-Party Cookies</h2>
+-        <p>
+-          Some cookies on our website are set by third-party services such as Google Analytics. These third parties have their own privacy policies and we have no control over their cookies. We encourage you to read their respective policies.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Managing Cookies</h2>
+-        <p>
+-          You can control and manage cookies through your browser settings. Most browsers allow you to refuse, delete, or manage cookies. Please note that disabling certain cookies may affect the functionality of our website.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Changes to This Policy</h2>
+-        <p>
+-          We may update this Cookie Policy from time to time. The latest version will always be available on this page with the updated date.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Contact</h2>
+-        <p>
+-          If you have any questions about our use of cookies, contact us at{' '}
+-          <a href="mailto:dcxstudios@gmail.com" class="text-primary hover:text-white transition-colors">dcxstudios@gmail.com</a>.
+-        </p>
+-      </div>
+-    </div>
+-  </div>
+-</Layout>
++<LegalLayout title="Cookie Policy" description="Cookie Policy for DCX Studios website and applications." lastUpdated={lastUpdated}>
++    <p class="text-xl">
++      This Cookie Policy explains how DCX Studios uses cookies and similar tracking technologies on our website.
++    </p>
++
++    <h2>What Are Cookies</h2>
++    <p>
++      Cookies are small text files placed on your device when you visit a website. They help websites remember your preferences and provide a better user experience. Cookies can be "persistent" (remaining on your device until deleted) or "session" cookies (deleted when you close your browser).
++    </p>
++
++    <h2>How We Use Cookies</h2>
++    <p>
++      We use cookies for the following purposes:
++    </p>
++    <ul>
++      <li><strong>Essential cookies:</strong> Required for the website to function properly.</li>
++      <li><strong>Analytics cookies:</strong> Help us understand how visitors interact with our website (e.g., Google Analytics).</li>
++      <li><strong>Preference cookies:</strong> Remember your settings and preferences for a better experience.</li>
++    </ul>
++
++    <h2>Third-Party Cookies</h2>
++    <p>
++      Some cookies on our website are set by third-party services such as Google Analytics. These third parties have their own privacy policies and we have no control over their cookies. We encourage you to read their respective policies.
++    </p>
++
++    <h2>Managing Cookies</h2>
++    <p>
++      You can control and manage cookies through your browser settings. Most browsers allow you to refuse, delete, or manage cookies. Please note that disabling certain cookies may affect the functionality of our website.
++    </p>
++
++    <h2>Changes to This Policy</h2>
++    <p>
++      We may update this Cookie Policy from time to time. The latest version will always be available on this page with the updated date.
++    </p>
++
++    <h2>Contact</h2>
++    <p>
++      If you have any questions about our use of cookies, contact us at{' '}
++      <a href="mailto:dcxstudios@gmail.com">dcxstudios@gmail.com</a>.
++    </p>
++</LegalLayout>
+diff --git a/www/dcxstudios/src/pages/games/[slug].astro b/www/dcxstudios/src/pages/games/[slug].astro
+index 5bfd8d4..07acf70 100644
+--- a/www/dcxstudios/src/pages/games/[slug].astro
++++ b/www/dcxstudios/src/pages/games/[slug].astro
+@@ -1,7 +1,8 @@
+ ---
+ import Layout from '../../layouts/Layout.astro';
+ import Gallery from '../../components/Gallery.astro';
+-import Icon from '../../components/Icon.astro';
++import Button from '../../components/Button.astro';
++import SectionHead from '../../components/SectionHead.astro';
+ import { getCollection, render } from 'astro:content';
+ import type { GalleryItem } from '../../components/Gallery.astro';
+ import { getGameIcon } from '../../data/common';
+@@ -28,147 +29,105 @@ const { Content } = await render(game);
+   description={game.data.shortDescription}
+   ogImage={icon}
+ >
+-  <div class="min-h-screen">
+-    <!-- Game Header -->
+-    <section class="relative bg-dark-surface text-white py-16 lg:py-24 overflow-hidden">
+-      <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+-      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/20 rounded-full blur-[120px]"></div>
+-
+-      <div class="container mx-auto px-6 relative z-10">
+-        <a href="/games" class="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm mb-8 transition-colors">
+-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+-          </svg>
+-          Back to Games
+-        </a>
+-
+-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-8">
+-          <img src={icon} alt={title + ' icon'} class="w-20 h-20 rounded-2xl shadow-xl shrink-0" />
+-          <div>
+-            <h1 class="text-4xl lg:text-6xl font-black tracking-tight">{title}</h1>
+-            <p class="text-primary text-xl font-semibold mt-1">{subtitle}</p>
+-          </div>
+-        </div>
+-
+-        <div class="flex flex-wrap gap-4">
+-          {appStoreUrl && (
+-            <a
+-              href={appStoreUrl}
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="bg-primary text-dark-surface px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity"
+-            >
+-              App Store
+-            </a>
+-          )}
+-          {googlePlayUrl && (
+-            <a
+-              href={googlePlayUrl}
+-              target="_blank"
+-              rel="noopener noreferrer"
+-              class="bg-primary text-dark-surface px-6 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity"
+-            >
+-              Google Play
+-            </a>
+-          )}
++  <!-- Game header -->
++  <section class="border-b border-rule">
++    <div class="container mx-auto px-5 lg:px-6 pt-10 pb-12 lg:pt-14 lg:pb-16">
++      <a href="/#crossle" class="inline-flex items-center gap-1.5 text-[15px] text-ink-2 hover:text-ink mb-8">
++        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
++          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
++        </svg>
++        Back to the studio
++      </a>
++
++      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-8">
++        <img src={icon} alt="" width="80" height="80" class="w-20 h-20 rounded-2xl border border-rule shrink-0" />
++        <div>
++          <h1 class="font-serif font-medium text-5xl lg:text-[64px] leading-none tracking-[-0.02em]">{title}</h1>
++          <p class="font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-red mt-3">{subtitle}</p>
+         </div>
+       </div>
+-    </section>
+ 
+-    <!-- Interactive Game Section -->
+-    {hasGame && (
+-      <section class="py-20 lg:py-24 bg-white">
+-        <div class="container mx-auto px-6">
+-          <div class="text-center mb-12">
+-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-surface/5 border border-dark-surface/10 mb-4">
+-              <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+-              <span class="text-sm font-medium text-dark-surface/60">Try It Now</span>
+-            </div>
+-            <h2 class="text-3xl lg:text-4xl font-black text-dark-surface mb-3">Play Crossle</h2>
+-            <p class="text-dark-surface/60">Drag the letters to spell out <strong class="text-dark-surface">DCX</strong></p>
++      <div class="flex flex-wrap gap-3">
++        {appStoreUrl && <Button href={appStoreUrl} variant="primary" external>App Store</Button>}
++        {googlePlayUrl && <Button href={googlePlayUrl} external>Google Play</Button>}
++      </div>
++    </div>
++  </section>
++
++  <!-- Letter wheel -->
++  {hasGame && (
++    <section class="py-16 lg:py-20 border-b border-rule">
++      <div class="container mx-auto px-5 lg:px-6">
++        <SectionHead label="Try it" title="Drag the letters to spell DCX." />
++        <div class="game-container" id="game-container">
++          <div class="wheel-container" id="wheel-container">
++            <svg class="connection-layer" viewBox="0 0 320 320">
++              <path id="connection-path" d="" stroke="var(--color-red)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
++            </svg>
++            <button class="center-icon" id="shuffle-btn" title="Shuffle letters" aria-label="Shuffle letters">
++              <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
++                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
++              </svg>
++            </button>
++            <div class="letter-circle" id="letter-circle"></div>
+           </div>
+ 
+-          <div class="game-container" id="game-container">
+-            <div class="wheel-container" id="wheel-container">
+-              <svg class="connection-layer" viewBox="0 0 320 320">
+-                <path id="connection-path" d="" stroke="#6366f1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+-              </svg>
+-              <button class="center-icon" id="shuffle-btn" title="Shuffle Letters" aria-label="Shuffle letters">
+-                <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+-                </svg>
+-              </button>
+-              <div class="letter-circle" id="letter-circle"></div>
+-            </div>
+-
+-            <div class="selected-word">
+-              <div class="word-display" id="word-display"></div>
+-            </div>
++          <div class="selected-word">
++            <div class="word-display" id="word-display"></div>
+           </div>
+         </div>
+-      </section>
+-    )}
+-
+-    <!-- Gallery -->
+-    {galleryItems.length > 0 && (
+-      <Gallery
+-        items={galleryItems}
+-        title="Media Gallery"
+-        subtitle={`A closer look at ${title}.`}
+-        sectionId="game-gallery"
+-      />
+-    )}
+-
+-    <!-- About & Features -->
+-    <section class="py-20 lg:py-32 bg-white">
+-      <div class="container mx-auto px-6">
+-        <div class="grid lg:grid-cols-2 gap-16 items-start max-w-6xl mx-auto">
+-          <!-- Description -->
+-          <div>
+-            <h2 class="text-3xl lg:text-4xl font-black text-dark-surface mb-8">About This Game</h2>
+-            <div class="prose prose-lg max-w-none text-dark-surface/80 leading-relaxed">
+-              <Content />
+-            </div>
++      </div>
++    </section>
++  )}
++
++  <!-- Gallery -->
++  {galleryItems.length > 0 && (
++    <Gallery
++      items={galleryItems}
++      label="Gallery"
++      title={`A closer look at ${title}.`}
++      sectionId="game-gallery"
++    />
++  )}
++
++  <!-- About & Features -->
++  <section class="py-16 lg:py-20 border-b border-rule">
++    <div class="container mx-auto px-5 lg:px-6">
++      <SectionHead label="About" title={`What ${title} is`} />
++      <div class="grid lg:grid-cols-[220px_1fr] gap-3 lg:gap-8">
++        <div></div>
++        <div class="grid lg:grid-cols-[1fr_320px] gap-10 lg:gap-14 items-start">
++          <div class="prose">
++            <Content />
+           </div>
+-
+-          <!-- Features -->
+           <div>
+-            <h2 class="text-3xl lg:text-4xl font-black text-dark-surface mb-8">Features</h2>
+-            <ul class="space-y-4">
++            <h3 class="font-semibold text-lg mb-3">Features</h3>
++            <ul class="list-none p-0 m-0 text-[15px]">
+               {features.map(feature => (
+-                <li class="flex items-start gap-3">
+-                  <Icon name="check-circle" class="w-6 h-6 text-primary shrink-0 mt-0.5" />
+-                  <span class="text-dark-surface/80 leading-relaxed">{feature}</span>
+-                </li>
++                <li class="py-2.5 border-t border-rule last:border-b">{feature}</li>
+               ))}
+             </ul>
+           </div>
+         </div>
+       </div>
+-    </section>
+-
+-    <!-- Download CTA -->
+-    {(appStoreUrl || googlePlayUrl) && (
+-      <section class="py-20 bg-dark-surface text-white">
+-        <div class="container mx-auto px-6 text-center">
+-          <h2 class="text-4xl font-black mb-4">Download {title}</h2>
+-          <p class="text-white/70 mb-8 text-lg">Available now on iOS and Android — it's free!</p>
+-          <div class="flex flex-wrap gap-4 justify-center">
+-            {appStoreUrl && (
+-              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" class="bg-primary text-dark-surface px-8 py-4 rounded-full font-bold text-base hover:opacity-90 transition-opacity">
+-                Download on App Store
+-              </a>
+-            )}
+-            {googlePlayUrl && (
+-              <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" class="bg-primary text-dark-surface px-8 py-4 rounded-full font-bold text-base hover:opacity-90 transition-opacity">
+-                Download on Google Play
+-              </a>
+-            )}
++    </div>
++  </section>
++
++  <!-- Download -->
++  {(appStoreUrl || googlePlayUrl) && (
++    <section class="py-16 lg:py-20">
++      <div class="container mx-auto px-5 lg:px-6">
++        <SectionHead label="Get it" title={`${title} is free on iOS and Android.`} />
++        <div class="grid lg:grid-cols-[220px_1fr] gap-3 lg:gap-8">
++          <div></div>
++          <div class="flex flex-wrap gap-3">
++            {appStoreUrl && <Button href={appStoreUrl} variant="primary" external>Download on the App Store</Button>}
++            {googlePlayUrl && <Button href={googlePlayUrl} external>Get it on Google Play</Button>}
+           </div>
+         </div>
+-      </section>
+-    )}
+-  </div>
++      </div>
++    </section>
++  )}
+ </Layout>
+ 
+ {hasGame && (
+@@ -190,6 +149,7 @@ const { Content } = await render(game);
+       var targetWord = 'DCX';
+       var isDragging = false;
+       var isShuffling = false;
++      var confettiColors = ['#c4262b', '#15140f', '#ebe8df'];
+ 
+       var letterCircle = document.getElementById('letter-circle');
+       var pathEl = document.getElementById('connection-path');
+@@ -299,11 +259,7 @@ const { Content } = await render(game);
+         var buttons = letterCircle.querySelectorAll('.letter-button');
+         buttons.forEach(function (btn) {
+           var idx = parseInt(btn.dataset.index, 10);
+-          if (selectedIndices.indexOf(idx) !== -1) {
+-            btn.classList.add('selected');
+-          } else {
+-            btn.classList.remove('selected');
+-          }
++          btn.classList.toggle('selected', selectedIndices.indexOf(idx) !== -1);
+         });
+ 
+         if (selectedIndices.length === 0) {
+@@ -339,17 +295,14 @@ const { Content } = await render(game);
+ 
+       function triggerConfetti() {
+         if (typeof confetti === 'undefined') return;
+-        var duration = 3000;
++        var duration = 2500;
+         var end = Date.now() + duration;
+         (function frame() {
+-          confetti({ particleCount: 7, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#6366f1', '#8b5cf6', '#d946ef'] });
+-          confetti({ particleCount: 7, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#6366f1', '#8b5cf6', '#d946ef'] });
++          confetti({ particleCount: 6, angle: 60, spread: 55, origin: { x: 0 }, colors: confettiColors });
++          confetti({ particleCount: 6, angle: 120, spread: 55, origin: { x: 1 }, colors: confettiColors });
+           if (Date.now() < end) requestAnimationFrame(frame);
+         }());
+-        confetti({ particleCount: 200, spread: 180, origin: { y: 0.5 }, startVelocity: 60, colors: ['#6366f1', '#8b5cf6', '#d946ef', '#ec4899', '#f43f5e'] });
+-        setTimeout(function () {
+-          confetti({ particleCount: 150, spread: 360, origin: { y: 0.5 }, shapes: ['circle'], colors: ['#6366f1', '#8b5cf6', '#d946ef'] });
+-        }, 400);
++        confetti({ particleCount: 160, spread: 180, origin: { y: 0.5 }, startVelocity: 55, colors: confettiColors });
+       }
+     })();
+   </script>
+diff --git a/www/dcxstudios/src/pages/index.astro b/www/dcxstudios/src/pages/index.astro
+index 35a4fed..9f6fdbc 100644
+--- a/www/dcxstudios/src/pages/index.astro
++++ b/www/dcxstudios/src/pages/index.astro
+@@ -1,36 +1,31 @@
+ ---
+ import Layout from '../layouts/Layout.astro';
+ import Hero from '../components/home/Hero.astro';
+-import Gallery from '../components/Gallery.astro';
+-import OurGames from '../components/home/OurGames.astro';
++import FeaturedGame from '../components/home/FeaturedGame.astro';
+ import About from '../components/home/About.astro';
+ import Contact from '../components/home/Contact.astro';
+-import type { GalleryItem, GameInfo } from '../components/Gallery.astro';
++import type { GalleryItem } from '../components/Gallery.astro';
+ import { getCollection } from 'astro:content';
+-import { getGameIcon } from '../data/common';
++
++const games = await getCollection('games');
++games.sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0));
+ 
+ const allGalleries = import.meta.glob<{ default: GalleryItem[] }>('../data/galleries/*.json', { eager: true });
+-const galleryItems: GalleryItem[] = allGalleries['../data/galleries/crossle.json']?.default ?? [];
+ 
+-const games = await getCollection('games');
+-const crossle = games.find(g => g.id === 'crossle');
++function screenshotsFor(slug: string) {
++  const items = allGalleries[`../data/galleries/${slug}.json`]?.default ?? [];
++  return items
++    .filter(item => item.type === 'image')
++    .slice(0, 3)
++    .map(item => ({ path: item.path, alt: item.alttext }));
++}
+ 
+-const featuredGame: GameInfo | undefined = crossle ? {
+-  name: crossle.data.title,
+-  slug: crossle.id,
+-  icon: getGameIcon('crossle'),
+-  tagline: crossle.data.subtitle,
+-  description: crossle.data.shortDescription,
+-  appStoreUrl: crossle.data.appStoreUrl,
+-  googlePlayUrl: crossle.data.googlePlayUrl,
+-  webUrl: 'https://crossle.dcxstudios.org',
+-} : undefined;
++const featured = games[0];
+ ---
+ 
+ <Layout title="DCX Studios — Independent Mobile Game Studio" preloadHero={true}>
+-  <Hero />
+-  <Gallery items={galleryItems} game={featuredGame} />
+-  <OurGames />
++  <Hero appStoreId={featured?.data.appStoreId} />
++  {games.map(game => <FeaturedGame game={game} screenshots={screenshotsFor(game.id)} />)}
+   <About />
+   <Contact />
+ </Layout>
+diff --git a/www/dcxstudios/src/pages/privacy-policy.astro b/www/dcxstudios/src/pages/privacy-policy.astro
+index dbe37f0..2f7101a 100644
+--- a/www/dcxstudios/src/pages/privacy-policy.astro
++++ b/www/dcxstudios/src/pages/privacy-policy.astro
+@@ -1,67 +1,50 @@
+ ---
+-import Layout from '../layouts/Layout.astro';
++import LegalLayout from '../layouts/LegalLayout.astro';
+ 
+ const lastUpdated = 'December 15, 2025';
+ ---
+ 
+-<Layout
+-  title="Privacy Policy — DCX Studios"
+-  description="Privacy Policy for DCX Studios and the Crossle application."
+->
+-  <div class="bg-dark-surface min-h-screen pt-24 pb-20 relative overflow-hidden">
+-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+-    <div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+-
+-    <div class="container mx-auto px-6 relative z-10 max-w-4xl">
+-      <div class="mb-12">
+-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">Privacy Policy</h1>
+-        <p class="text-accent-gray/60 text-lg">Last updated: {lastUpdated}</p>
+-      </div>
+-
+-      <div class="text-accent-gray/80 space-y-8 leading-relaxed text-lg">
+-        <p class="text-xl text-white">
+-          At DCX Studios, your privacy is important to us. This Privacy Policy explains how we collect, use, and protect your information when you use our games and services.
+-        </p>
+-
+-        <p>
+-          By downloading, installing, or using any DCX Studios application (including Crossle), you agree to the collection and use of information in accordance with this policy.
+-        </p>
+-
+-        <p>
+-          We are committed to ensuring that your privacy is protected. Should we ask you to provide certain information by which you can be identified, you can be assured that it will only be used in accordance with this privacy statement.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Information We Collect</h2>
+-        <p>
+-          We may collect and process the following data: usage data (game progress, scores, preferences), device information (model, OS version, unique device identifiers), and analytics data to improve the game experience. We do not collect personally identifiable information unless you voluntarily provide it (e.g., via the contact form or email).
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Log Data</h2>
+-        <p>
+-          When you use our services, we may collect log data including your IP address, device name, operating system version, app configuration, time and date of your use, and other statistics. This data is used solely to improve service quality and diagnose issues.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Third-Party Services</h2>
+-        <p>
+-          Our games may use third-party services such as analytics providers. These services have their own Privacy Policies regarding the collection and handling of data. Links to their policies will be provided within the app where applicable.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Children's Privacy</h2>
+-        <p>
+-          Our services are not directed to children under 13. We do not knowingly collect personally identifiable information from children. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Changes to This Policy</h2>
+-        <p>
+-          We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. Changes are effective immediately upon posting.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Contact Us</h2>
+-        <p>
+-          If you have any questions about this Privacy Policy, please contact us at{' '}
+-          <a href="mailto:dcxstudios@gmail.com" class="text-primary hover:text-white transition-colors">dcxstudios@gmail.com</a>.
+-        </p>
+-      </div>
+-    </div>
+-  </div>
+-</Layout>
++<LegalLayout title="Privacy Policy" description="Privacy Policy for DCX Studios and the Crossle application." lastUpdated={lastUpdated}>
++    <p class="text-xl">
++      At DCX Studios, your privacy is important to us. This Privacy Policy explains how we collect, use, and protect your information when you use our games and services.
++    </p>
++
++    <p>
++      By downloading, installing, or using any DCX Studios application (including Crossle), you agree to the collection and use of information in accordance with this policy.
++    </p>
++
++    <p>
++      We are committed to ensuring that your privacy is protected. Should we ask you to provide certain information by which you can be identified, you can be assured that it will only be used in accordance with this privacy statement.
++    </p>
++
++    <h2>Information We Collect</h2>
++    <p>
++      We may collect and process the following data: usage data (game progress, scores, preferences), device information (model, OS version, unique device identifiers), and analytics data to improve the game experience. We do not collect personally identifiable information unless you voluntarily provide it (e.g., via the contact form or email).
++    </p>
++
++    <h2>Log Data</h2>
++    <p>
++      When you use our services, we may collect log data including your IP address, device name, operating system version, app configuration, time and date of your use, and other statistics. This data is used solely to improve service quality and diagnose issues.
++    </p>
++
++    <h2>Third-Party Services</h2>
++    <p>
++      Our games may use third-party services such as analytics providers. These services have their own Privacy Policies regarding the collection and handling of data. Links to their policies will be provided within the app where applicable.
++    </p>
++
++    <h2>Children's Privacy</h2>
++    <p>
++      Our services are not directed to children under 13. We do not knowingly collect personally identifiable information from children. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us.
++    </p>
++
++    <h2>Changes to This Policy</h2>
++    <p>
++      We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. Changes are effective immediately upon posting.
++    </p>
++
++    <h2>Contact Us</h2>
++    <p>
++      If you have any questions about this Privacy Policy, please contact us at{' '}
++      <a href="mailto:dcxstudios@gmail.com">dcxstudios@gmail.com</a>.
++    </p>
++</LegalLayout>
+diff --git a/www/dcxstudios/src/pages/terms.astro b/www/dcxstudios/src/pages/terms.astro
+index 22ad3d1..bf91f8c 100644
+--- a/www/dcxstudios/src/pages/terms.astro
++++ b/www/dcxstudios/src/pages/terms.astro
+@@ -1,68 +1,52 @@
+ ---
+-import Layout from '../layouts/Layout.astro';
++import LegalLayout from '../layouts/LegalLayout.astro';
+ 
+ const lastUpdated = 'December 15, 2025';
+ ---
+ 
+-<Layout
+-  title="Terms of Service — DCX Studios"
+-  description="Terms of Service for DCX Studios applications and services."
+->
+-  <div class="bg-dark-surface min-h-screen pt-24 pb-20 relative overflow-hidden">
+-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+-
+-    <div class="container mx-auto px-6 relative z-10 max-w-4xl">
+-      <div class="mb-12">
+-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">Terms of Service</h1>
+-        <p class="text-accent-gray/60 text-lg">Last updated: {lastUpdated}</p>
+-      </div>
+-
+-      <div class="text-accent-gray/80 space-y-8 leading-relaxed text-lg">
+-        <p class="text-xl text-white">
+-          By accessing or using any DCX Studios application or service, you agree to be bound by these Terms of Service. Please read them carefully before use.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Acceptance of Terms</h2>
+-        <p>
+-          By downloading, installing, or using DCX Studios' games and services, you acknowledge that you have read, understood, and agree to be bound by these terms. If you do not agree to these terms, please do not use our services.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Use of Services</h2>
+-        <p>
+-          Our games and services are provided for personal, non-commercial use. You agree not to: reverse engineer or decompile our apps, copy or redistribute game content without permission, use cheats or exploits, or engage in conduct that disrupts other players' experience.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Intellectual Property</h2>
+-        <p>
+-          All content within DCX Studios' games, including but not limited to graphics, music, code, characters, and game mechanics, is the intellectual property of DCX Studios and is protected by applicable copyright and trademark laws.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">In-App Purchases</h2>
+-        <p>
+-          Some of our games may offer in-app purchases. All purchases are final and non-refundable unless required by applicable law. Pricing may vary by region and is subject to change without notice.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Disclaimer of Warranties</h2>
+-        <p>
+-          Our services are provided "as is" without warranties of any kind. We do not guarantee that our services will be error-free, uninterrupted, or free of viruses or other harmful components.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Limitation of Liability</h2>
+-        <p>
+-          DCX Studios shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of our services, to the maximum extent permitted by applicable law.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Changes to Terms</h2>
+-        <p>
+-          We reserve the right to modify these terms at any time. Continued use of our services after changes constitutes acceptance of the new terms. We will provide notice of significant changes through our website or within our apps.
+-        </p>
+-
+-        <h2 class="text-2xl font-bold text-white mt-12 mb-4">Contact</h2>
+-        <p>
+-          Questions regarding these terms? Contact us at{' '}
+-          <a href="mailto:dcxstudios@gmail.com" class="text-primary hover:text-white transition-colors">dcxstudios@gmail.com</a>.
+-        </p>
+-      </div>
+-    </div>
+-  </div>
+-</Layout>
++<LegalLayout title="Terms of Service" description="Terms of Service for DCX Studios applications and services." lastUpdated={lastUpdated}>
++    <p class="text-xl">
++      By accessing or using any DCX Studios application or service, you agree to be bound by these Terms of Service. Please read them carefully before use.
++    </p>
++
++    <h2>Acceptance of Terms</h2>
++    <p>
++      By downloading, installing, or using DCX Studios' games and services, you acknowledge that you have read, understood, and agree to be bound by these terms. If you do not agree to these terms, please do not use our services.
++    </p>
++
++    <h2>Use of Services</h2>
++    <p>
++      Our games and services are provided for personal, non-commercial use. You agree not to: reverse engineer or decompile our apps, copy or redistribute game content without permission, use cheats or exploits, or engage in conduct that disrupts other players' experience.
++    </p>
++
++    <h2>Intellectual Property</h2>
++    <p>
++      All content within DCX Studios' games, including but not limited to graphics, music, code, characters, and game mechanics, is the intellectual property of DCX Studios and is protected by applicable copyright and trademark laws.
++    </p>
++
++    <h2>In-App Purchases</h2>
++    <p>
++      Some of our games may offer in-app purchases. All purchases are final and non-refundable unless required by applicable law. Pricing may vary by region and is subject to change without notice.
++    </p>
++
++    <h2>Disclaimer of Warranties</h2>
++    <p>
++      Our services are provided "as is" without warranties of any kind. We do not guarantee that our services will be error-free, uninterrupted, or free of viruses or other harmful components.
++    </p>
++
++    <h2>Limitation of Liability</h2>
++    <p>
++      DCX Studios shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of our services, to the maximum extent permitted by applicable law.
++    </p>
++
++    <h2>Changes to Terms</h2>
++    <p>
++      We reserve the right to modify these terms at any time. Continued use of our services after changes constitutes acceptance of the new terms. We will provide notice of significant changes through our website or within our apps.
++    </p>
++
++    <h2>Contact</h2>
++    <p>
++      Questions regarding these terms? Contact us at{' '}
++      <a href="mailto:dcxstudios@gmail.com">dcxstudios@gmail.com</a>.
++    </p>
++</LegalLayout>
+diff --git a/www/dcxstudios/src/styles/global.css b/www/dcxstudios/src/styles/global.css
+index f70b7a0..b8c3c3b 100644
+--- a/www/dcxstudios/src/styles/global.css
++++ b/www/dcxstudios/src/styles/global.css
+@@ -2,18 +2,33 @@
+ 
+ html { scroll-behavior: smooth; }
+ 
+-/* Header height used by the hero section to fill the viewport */
+-:root { --header-height: 73px; }
+-@media (min-width: 1024px) { :root { --header-height: 81px; } }
+-
+ @theme {
+-  --font-sans: 'Inter', sans-serif;
+-  --color-primary: #ffdb2d;
+-  --color-background-light: #f8f8f5;
+-  --color-background-dark: #23220f;
+-  --color-dark-surface: #181811;
+-  --color-accent-gray: #e6e6db;
+-}
++  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
++  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
++  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
++
++  /* Paper & Ink palette (see manager/implementations/dcxstudios-redesign/mockup-a-paper.html) */
++  --color-paper: #f6f4ee;      /* page background */
++  --color-paper-2: #ebe8df;    /* slightly deeper panel / hover */
++  --color-ink: #15140f;        /* text */
++  --color-ink-2: #4b4942;      /* secondary text, ~8:1 on paper */
++  --color-rule: #d6d2c6;       /* hairlines */
++  --color-red: #c4262b;        /* logo red, darkened so it passes as text on paper */
++  --color-red-dark: #a81f23;   /* hover */
++}
++
++/* ─── Prose (markdown bodies, legal pages) ───────────────────── */
++.prose { font-size: 1.125rem; line-height: 1.65; max-width: 62ch; }
++.prose p { margin: 0 0 1em; }
++.prose h2 { font-family: var(--font-serif); font-weight: 500; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.01em; margin: 2.25em 0 0.6em; }
++.prose h2:first-child { margin-top: 0; }
++.prose ul { list-style: disc; padding-left: 1.4em; margin: 0 0 1em; }
++.prose ol { list-style: decimal; padding-left: 1.4em; margin: 0 0 1em; }
++.prose li { margin: 0.3em 0; }
++.prose li::marker { color: var(--color-ink-2); }
++.prose strong { font-weight: 600; }
++.prose a { color: var(--color-red); text-decoration: none; }
++.prose a:hover { text-decoration: underline; }
+ 
+ /* ─── Game Wheel ─────────────────────────────────────────────── */
+ .game-container {
+@@ -50,15 +65,15 @@ html { scroll-behavior: smooth; }
+   width: 60px;
+   height: 60px;
+   background: white;
+-  border: 2px solid #e5e7eb;
++  border: 1px solid var(--color-rule);
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
++  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+   z-index: 10;
+   font-size: 1.5rem;
+-  color: #6366f1;
++  color: var(--color-red);
+   cursor: pointer;
+   transition: all 0.3s ease;
+ }
+@@ -90,13 +105,14 @@ html { scroll-behavior: smooth; }
+   width: 60px;
+   height: 60px;
+   background: white;
+-  border: 2px solid #e5e7eb;
++  border: 1px solid var(--color-rule);
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 1.5rem;
+-  font-weight: bold;
++  font-weight: 600;
++  color: var(--color-ink);
+   cursor: pointer;
+   transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+   left: 50%;
+@@ -107,16 +123,16 @@ html { scroll-behavior: smooth; }
+ }
+ 
+ .letter-button:hover {
+-  background: #f3f4f6;
++  background: var(--color-paper-2);
+   transform: translate(var(--x), var(--y)) scale(1.1);
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+ }
+ 
+ .letter-button.selected {
+-  background: #6366f1;
++  background: var(--color-red);
+   color: white;
+-  border-color: #4f46e5;
+-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
++  border-color: var(--color-red-dark);
++  box-shadow: 0 4px 12px rgba(196, 38, 43, 0.35);
+ }
+ 
+ .selected-word {
+@@ -136,15 +152,15 @@ html { scroll-behavior: smooth; }
+ .letter-chip {
+   width: 50px;
+   height: 50px;
+-  background: #6366f1;
++  background: var(--color-red);
+   color: white;
+   border-radius: 0.5rem;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 1.5rem;
+-  font-weight: bold;
+-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
++  font-weight: 600;
++  box-shadow: 0 2px 8px rgba(196, 38, 43, 0.3);
+   animation: slideIn 0.3s ease;
+ }
+ 
+@@ -164,19 +180,19 @@ html { scroll-behavior: smooth; }
+ }
+ 
+ .scrollbar-thin::-webkit-scrollbar-thumb {
+-  background: linear-gradient(180deg, #e5e7eb 0%, #d1d5db 100%);
++  background: var(--color-rule);
+   border-radius: 10px;
+   border: 2px solid transparent;
+   background-clip: padding-box;
+ }
+ 
+ .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+-  background: linear-gradient(180deg, #9ca3af 0%, #6b7280 100%);
++  background: var(--color-ink-2);
+ }
+ 
+ .scrollbar-thin {
+   scrollbar-width: thin;
+-  scrollbar-color: #d1d5db transparent;
++  scrollbar-color: var(--color-rule) transparent;
+ }
+ 
+ /* ─── Gallery hover arrows ───────────────────────────────────── */
