@@ -6,9 +6,12 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
     container_name: astro_dcxstudios
-    ports:
-       - "5322:80"
     restart: always
+    # Local test mapping only. Prod is Traefik-only, nothing is published on the host.
+    # ports:
+    #    - "5322:80"
+    networks:
+      - dokploy-network
     logging:
       driver: "json-file"
       options:
@@ -20,3 +23,7 @@ services:
     #   - "traefik.enable=true"
     #   - "traefik.http.routers.dcxstudios.rule=Host(`dcxstudios.org`)"
     #   - "traefik.http.services.dcxstudios.loadbalancer.server.port=80"
+
+networks:
+  dokploy-network:
+    external: true
