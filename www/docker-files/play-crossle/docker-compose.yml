@@ -1,14 +1,19 @@
 version: '3.8'
 
-# play-crossle: the WebGL build is committed into www/play-crossle/ by hand — unzip the
-# Crossle-webgl-<env>-<n>-site.zip from dist.dcxstudios.org/Builds/Crossle/webgl/<n>/ into it.
-# Dokploy builds this image from the repo. Set PLAY_CROSSLE_TAG=prod|dev in the Dokploy service
-# environment (one service per env / domain) — it only names the container.
+# play-crossle: the image fetches the WebGL build from s3.dcxstudios.org/webgl while it is built
+# (Dockerfile + fetch-build.sh). Deploy = click Deploy in Dokploy. Dokploy service Environment
+# (one service per env / domain; keep Auto Deploy OFF on them so a push for another site never ships a game build):
+#   WEBGL_ENV=prod|dev          which build line this service serves
+#   WEBGL_BUILD=latest|<n>      latest, or a build number to roll back to
+#   PLAY_CROSSLE_TAG=prod|dev   only names the container
 services:
   web-sunucum:
     build:
       context: "../.."
       dockerfile: "./docker-files/play-crossle/Dockerfile"
+      args:
+        WEBGL_ENV: ${WEBGL_ENV:-prod}
+        WEBGL_BUILD: ${WEBGL_BUILD:-latest}
     container_name: static_play_crossle_site_container_${PLAY_CROSSLE_TAG:-prod}
     restart: always
     # Local test mapping only (registry general-manager/PORTS.md: play-crossle WebGL host = 20120 -> 80).
